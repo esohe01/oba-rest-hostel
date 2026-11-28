@@ -224,7 +224,9 @@ h2 { font-size: clamp(2.7rem, 5.1vw, 5.2rem); letter-spacing: -.035em; line-heig
   .homepage .home-welcome__copy { grid-column: 1; width: 100%; max-width: 34rem; margin: 0; }
   .homepage .home-welcome__link { margin-top: 1rem; }
   .homepage .home-rooms__heading { align-items: flex-start; }
+  .homepage .home-rooms__heading h2 { max-width: 13ch; font-size: clamp(2.2rem, 9vw, 3.1rem); line-height: 1.02; }
   .homepage .home-rooms__heading > p { width: 100%; max-width: 34rem; margin: 0; }
+  .homepage [data-home-reveal="headline"].scroll-reveal { clip-path: none; opacity: 1; transform: none; transition: none; }
   .homepage .home-hero__grid { padding-block: 8.5rem 4rem; }
   .homepage .home-hero__copy { padding-top: 3.5rem; }
   .homepage .home-hero__copy h1 { width: 100%; min-height: 0; font-size: clamp(1.2rem, 6vw, 2.4rem); letter-spacing: .018em; line-height: 1.15; white-space: nowrap; }
