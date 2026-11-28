@@ -1,0 +1,50 @@
+/* Open-font stack used consistently across the site. */
+:root {
+  --font-display: 'Bodoni Moda Variable', 'Bodoni Moda', 'Cormorant Garamond', Georgia, serif;
+  --font-body: 'Montserrat Variable', 'Montserrat', Arial, sans-serif;
+}
+
+body,
+button,
+input,
+textarea,
+select {
+  font-family: var(--font-body);
+}
+
+h1,
+h2,
+h3,
+.brand__name,
+.site-footer__brand,
+.contact-card__item p,
+.contact-card__phone,
+.page-intro h1 {
+  font-family: var(--font-display);
+}
+
+.homepage {
+  --home-display: var(--font-display);
+  --home-sans: var(--font-body);
+  font-family: var(--font-body);
+}
+
+.homepage h1,
+.homepage h2,
+.homepage h3,
+.homepage .home-hero__copy h1,
+.homepage .home-room-list__name,
+.brand__name {
+  font-family: var(--font-display);
+}
+
+.eyebrow,
+.primary-nav__link,
+.room-card__number,
+.facility-card__number,
+.home-hero__location,
+.home-essential,
+.illustration-slot__caption,
+.site-footer__inner {
+  font-family: var(--font-body);
+}

@@ -6,14 +6,6 @@
   font-display: swap;
 }
 
-@font-face {
-  font-family: 'DM Sans';
-  src: url('../assets/fonts/dm-sans-latin.woff2') format('woff2');
-  font-style: normal;
-  font-weight: 400 700;
-  font-display: swap;
-}
-
 .homepage {
   --home-ink: #182a3a;
   --home-cream: #f7f4ee;
@@ -21,8 +13,8 @@
   --home-brass-light: #d8bd8d;
   --home-text: #34414c;
   --home-muted: #5b6670;
-  --home-display: 'Cormorant Garamond', Georgia, serif;
-  --home-sans: 'DM Sans', Arial, sans-serif;
+  --home-display: var(--font-display);
+  --home-sans: var(--font-body);
   --home-section-space: clamp(5rem, 10vw, 9rem);
   --home-motion: cubic-bezier(.2, .7, .2, 1);
   width: 100%;
@@ -179,7 +171,7 @@
   border-radius: 2px;
   background: #b8955b;
   color: #172333;
-  font-family: 'DM Sans', Arial, sans-serif;
+  font-family: var(--font-body);
   font-size: .67rem;
   letter-spacing: .1em;
   text-transform: uppercase;

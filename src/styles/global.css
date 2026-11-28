@@ -15,7 +15,6 @@
   --color-white: #ffffff;
   --color-text: #26313b;
   --color-muted: #6f7880;
-  --font-display: Georgia, 'Times New Roman', serif;
   --content-width: 1180px;
 }
 
@@ -24,7 +23,6 @@
   --color-cream: #f7f4ee;
   --color-brass: #b8955b;
   --color-white: #ffffff;
-  --font-display: Georgia, 'Times New Roman', serif;
 }
 
 * { box-sizing: border-box; }
