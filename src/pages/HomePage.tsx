@@ -74,13 +74,12 @@ export function HomePage() {
         <ContentContainer className="home-hero__grid">
           <div className="home-hero__copy">
             <p className="home-hero__location">Airport Road <span aria-hidden="true">·</span> Benin City</p>
-            <h1 id="home-title">OBA’S REST HOTEL</h1>
+            <h1 id="home-title"><span>OBA’S REST HOTEL</span></h1>
             <p className="home-hero__description">A calm, welcoming stay in Benin City.</p>
             <div className="home-hero__actions">
-              <EnquiryLink>Request a booking</EnquiryLink>
-              <Link className="home-hero__explore" to="#home-rooms">Explore rooms <span aria-hidden="true">↓</span></Link>
+              <a className="home-hero__explore" href="#home-rooms">Explore rooms <span aria-hidden="true">↓</span></a>
             </div>
-            <p className="home-hero__assurance">Reception checks availability and confirms every booking.</p>
+            <p className="home-hero__assurance">A request is not a confirmed booking. Reception checks availability and confirms every booking.</p>
           </div>
           <a className="home-hero__scroll" href="#home-welcome" aria-label="Scroll to discover the hotel">
             <span>Discover Oba’s Rest</span><span aria-hidden="true">↓</span>
@@ -152,20 +151,57 @@ export function HomePage() {
         </ContentContainer>
       </section>
 
+      <section id="home-guest-area" className="home-facility-story home-facility-story--guest" aria-labelledby="guest-area-title">
+        <ContentContainer className="home-facility-story__layout">
+          <div className="home-facility-story__copy">
+            <p className="home-facility-story__eyebrow" data-home-reveal="eyebrow">03 <span>—</span> Guest area</p>
+            <h2 id="guest-area-title" data-home-reveal="headline">A place to gather, pause and feel at ease.</h2>
+            <p data-home-reveal="copy">The guest area is part of the hotel experience. Contact reception for details about the facilities available during your stay.</p>
+          </div>
+          <figure className="facility-visual facility-visual--guest" data-home-reveal="image" aria-label="Guest area illustrative concept pending photography">
+            <span className="facility-visual__status">Guest area · Concept image pending</span>
+          </figure>
+        </ContentContainer>
+      </section>
+
+      <section id="home-food" className="home-facility-story home-facility-story--food" aria-labelledby="food-title">
+        <ContentContainer className="home-facility-story__layout home-facility-story__layout--reverse">
+          <figure className="facility-visual facility-visual--food" data-home-reveal="image" aria-label="Food and bar illustrative concept pending photography">
+            <span className="facility-visual__status">Food & bar · Concept image pending</span>
+          </figure>
+          <div className="home-facility-story__copy">
+            <p className="home-facility-story__eyebrow" data-home-reveal="eyebrow">04 <span>—</span> Food & bar</p>
+            <h2 id="food-title" data-home-reveal="headline">Food and bar at Oba’s Rest.</h2>
+            <p data-home-reveal="copy">Food and bar are available at the hotel. Please contact reception for current details.</p>
+          </div>
+        </ContentContainer>
+      </section>
+
+      <section id="home-pool" className="home-pool" aria-labelledby="pool-title">
+        <figure className="facility-visual facility-visual--pool" data-home-reveal="image" aria-label="Swimming pool illustrative concept pending photography">
+          <span className="facility-visual__status">Swimming pool · Concept image pending</span>
+        </figure>
+        <ContentContainer className="home-pool__copy">
+          <p className="home-facility-story__eyebrow" data-home-reveal="eyebrow">05 <span>—</span> Swimming pool</p>
+          <h2 id="pool-title" data-home-reveal="headline">A quieter moment by the water.</h2>
+          <p data-home-reveal="copy">The hotel has a swimming pool. Contact reception for details about access during your stay.</p>
+        </ContentContainer>
+      </section>
+
       <section className="home-essentials" aria-labelledby="home-essentials-title">
         <ContentContainer className="home-essentials__layout">
           <div className="home-essentials__intro">
-            <p className="home-essentials__eyebrow" data-home-reveal="eyebrow">03 <span>—</span> Confirmed at the hotel</p>
+            <p className="home-essentials__eyebrow" data-home-reveal="eyebrow">06 <span>—</span> The essentials</p>
             <h2 id="home-essentials-title" data-home-reveal="headline">The essentials for a more settled stay.</h2>
             <Link data-home-reveal="copy" to="/amenities">See guest information <span aria-hidden="true">↗</span></Link>
           </div>
           <div className="home-essentials__facts">
             <div className="home-essential" data-home-reveal="room" data-home-reveal-index="0">
-              <CountUpNumber value={24} className="home-essential__number" accessibleText="24 hours of power" suffix="" />
-              <div><h3>Hour power</h3><p>Electricity is available throughout the day and night.</p></div>
+              <CountUpNumber value={24} className="home-essential__number" accessibleText="24 hours of electricity" suffix="" />
+              <div><h3>Hours · electricity</h3><p>Power is available throughout the day and night.</p></div>
             </div>
             <div className="home-essential" data-home-reveal="room" data-home-reveal-index="1">
-              <span className="home-essential__number">02</span>
+              <span className="home-essential__number" aria-hidden="true">—</span>
               <div><h3>Parking for every room</h3><p>Parking is available for every room.</p></div>
             </div>
           </div>
@@ -175,7 +211,7 @@ export function HomePage() {
       <section className="home-contact" aria-labelledby="home-contact-title">
         <ContentContainer className="home-contact__layout">
           <div className="home-contact__location">
-            <p className="home-contact__eyebrow" data-home-reveal="eyebrow">04 <span>—</span> Find us</p>
+            <p className="home-contact__eyebrow" data-home-reveal="eyebrow">07 <span>—</span> Find us</p>
             <address data-home-reveal="headline">Airport Road<br />Benin City, Edo State<br />Nigeria</address>
             <Link data-home-reveal="copy" to="/contact">Location & contact details <span aria-hidden="true">↗</span></Link>
           </div>

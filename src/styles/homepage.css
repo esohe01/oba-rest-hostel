@@ -400,6 +400,19 @@
   .homepage .home-room-list__thumbnail { width: 4.5rem; height: 5.5rem; }
 }
 
+@media (max-width: 550px) {
+  .homepage .home-rooms__story { display: grid; grid-template-columns: minmax(0, .78fr) minmax(0, 1.22fr); align-items: start; gap: .75rem; }
+  .homepage .home-rooms__visual { position: sticky; top: 4.25rem; display: block; align-self: start; margin: 0; }
+  .homepage .home-rooms__image-stack { aspect-ratio: 3 / 4; }
+  .homepage .home-rooms__visual figcaption { flex-wrap: wrap; gap: .25rem .5rem; padding-block: .45rem; font-size: .58rem; }
+  .homepage .home-room-list__item { grid-template-columns: 1.1rem minmax(0, 1fr); align-items: start; gap: .45rem; min-height: 7rem; padding-block: .85rem; }
+  .homepage .home-room-list__number { padding-top: .35rem; font-size: .64rem; }
+  .homepage .home-room-list__name { font-size: clamp(1.15rem, 5vw, 1.55rem); line-height: 1.05; }
+  .homepage .home-room-list__detail { font-size: .62rem; line-height: 1.35; }
+  .homepage .home-room-list__action { gap: .25rem; margin-top: .55rem; font-size: .62rem; }
+  .homepage .home-room-list__thumbnail { display: none; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .homepage .scroll-reveal { opacity: 1; transform: none; transition: none; }
   .homepage [data-home-reveal="headline"].scroll-reveal { clip-path: none; }
