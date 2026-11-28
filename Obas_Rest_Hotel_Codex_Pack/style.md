@@ -1,117 +1,57 @@
-# Oba’s Rest Hotel — UI style guide
+# Oba’s Rest Hotel — visual identity and UI guide
 
 ## Product feel
-Create a polished, calm, trustworthy hotel website. It should feel welcoming and quietly premium, not like a generic hotel template or a loud travel-booking marketplace.
-
-**Proposed visual direction (confirm with the project owner before final polish):**
-- Deep midnight navy for structure and trust.
-- Warm ivory / soft sand for spacious backgrounds.
-- Restrained muted brass or champagne-gold accents.
-- Warm, natural photography with soft daylight.
+Build a minimalist luxury hotel experience with an architectural, editorial character. Art direction should feel intentional, calm and distinctive rather than like a generic hotel template. Use generous whitespace, large photography, considered asymmetry and a varied rhythm as visitors scroll. Keep the interface clear and welcoming.
 
 ## Design tokens
-Use these as initial values and keep them consistent. Adjust only if the project owner approves a different direction.
+Use these shared CSS tokens across the website. Olive is a recurring brand colour, not a small decorative accent.
 
 ```css
 :root {
-  --color-ink: #172333;
-  --color-navy: #182A3A;
-  --color-ivory: #F7F4EE;
-  --color-sand: #E9E1D5;
-  --color-brass: #B8955B;
-  --color-text: #26313B;
-  --color-muted: #6F7880;
-  --color-white: #FFFFFF;
-  --radius-card: 18px;
-  --radius-button: 999px;
-  --shadow-soft: 0 12px 36px rgba(23, 35, 51, 0.08);
-  --content-width: 1180px;
+  --color-olive: #596044;
+  --color-sage: #899078;
+  --color-deep-olive: #343B2B;
+  --color-ivory: #F3F0E7;
+  --color-stone: #DCD5C7;
+  --color-espresso: #342A22;
 }
 ```
 
+Alternate deep olive, muted olive and warm ivory sections. Use espresso for readable text and stone for supporting surfaces. Do not add bright accent colours or arbitrary gradients. Maintain clear contrast, visible focus, readable body text and comfortable touch targets.
+
 ## Typography
-- Use an elegant, readable display face for large headings (e.g. Playfair Display or a similar available serif).
-- Use a clean sans-serif for body copy and interface text (e.g. Inter).
-- Keep body text comfortably readable on mobile.
-- Use sentence case and avoid all-caps navigation labels.
+- Display: Bodoni Moda, self-hosted from the free SIL Open Font License package; fall back to Cormorant Garamond, Georgia and a generic serif.
+- Body and interface: Montserrat, self-hosted from the free SIL Open Font License package; fall back to Arial and a generic sans-serif.
+- Use Bodoni Moda for the hotel name, section headlines, room categories and editorial statements. Use Montserrat for body text, navigation, labels and controls.
+- Use large but controlled display sizes, generous line-height and deliberate line breaks. Avoid oversized text that crowds mobile layouts.
 
-## Layout and components
-- Design mobile-first, then enhance for tablet and desktop.
-- Keep a clear max-width content container and generous vertical spacing.
-- Use simple navigation: Home, Rooms, Amenities, Guest Info, Location.
-- Primary CTA: **Request a booking**. Secondary CTA: **Explore rooms**.
-- Use room cards only after actual room details are supplied.
-- Use accessible contrast, visible focus states, semantic headings and descriptive image alt text.
-- Buttons need clear hover, focus, disabled and loading states where relevant.
-- On small screens, navigation and CTAs must remain easy to tap.
+## Navigation and routes
+- Preserve the existing four routes: Home, Rooms & Suites, Amenities & Guest Information, Location & Contact.
+- Use a compact wordmark and crown, Home, Rooms & Suites, Experience, Amenities and Contact links, plus a restrained enquiry action where appropriate.
+- Experience points to the homepage showcase for the confirmed guest area, food and bar, and swimming pool.
+- Preserve functional mobile navigation, keyboard access and active/focus states.
 
-## Page structure
-1. **Hero:** strong illustrative hotel image, concise promise, Airport Road / Benin City location, Request a booking CTA.
-2. **Welcome:** short introduction to Oba’s Rest Hotel.
-3. **Rooms:** approved room types, descriptions and actual details. Do not invent room names, prices or availability.
-4. **Amenities:** highlight confirmed 24-hour power and parking for every room. Add other amenities only after confirmation.
-5. **Guest information:** approved check-in/check-out times and house rules. If not supplied, show “Please contact reception to confirm”.
-6. **Location:** client-approved address, directions and map link. Do not guess nearby attractions.
-7. **Booking enquiry:** provide a clear way to send an enquiry. State that a request is not a confirmed reservation and reception confirms every booking.
-8. **Footer:** approved contact details, address and relevant links.
+## Homepage story
+Use this order: cinematic hero; concise hotel introduction; four room categories; guest area; food and bar; swimming pool; confirmed amenities; location and contact; footer. Give each section its own composition and connect them through spacing, typography and restrained motion. Avoid repeating the same card grid or image/text arrangement.
 
-## Imagery
-- Keep all four required AI images in one coherent visual style and colour treatment.
-- Show a plausible, contemporary Nigerian hospitality context where people or place are shown.
-- Avoid fake logos, text inside images, watermarks, distorted architecture and unrealistic luxury claims.
-- Never imply AI-generated images are actual photographs of Oba’s Rest Hotel or its guests.
-- Add a discreet “Illustrative image” caption where a guest could mistake an image for a real hotel room or facility.
+The hero should use a wide architectural bedroom photograph with a cream bed and off-white duvet. The hotel name is the focal point, treated as an elegant suspended sign integrated into the scene. Keep one primary hero action: Explore Rooms. Use text links for secondary actions.
 
-## Voice and copy
-- Warm, respectful, clear and reassuring.
-- Short sentences. Explain what happens next.
-- Avoid exaggerated claims such as “the best hotel in Benin”.
-- Use “Request a booking” rather than “Book now” if the action only submits an enquiry.
-- Repeat the key expectation: **Reception confirms every booking.**
+## Rooms, facts and enquiry language
+- Show Junior Suite; Suite (Standard / Executive Suite); Penthouse Suite; Presidential Suite.
+- The overall hotel price range is ₦30,000–₦230,000 per night. Do not assign a category-specific price, feature, room number or availability without approval.
+- Confirmed facilities: 24-hour power, parking for every room, guest area, food and bar, and swimming pool.
+- Do not invent policies, room facilities or service details. Direct guests to reception when a detail is not confirmed.
+- Use “Request a booking”, “Make an enquiry” or “Contact reception.” A request is not a booking confirmation. Reception checks availability and confirms every booking.
+- Preserve the approved address reference (Airport Road, Benin City, Edo State, Nigeria) and phone/WhatsApp number 08163186622. Do not invent an exact street address or map pin.
 
-## Quality bar
-Before accepting a screen, check:
-- Does it look credible and polished on a 360px-wide phone?
-- Is the main action obvious?
-- Can a guest find power, parking and location information quickly?
-- Is every factual claim approved?
-- Is the booking language clear that the request is not a confirmation?
+## Images
+- Use cohesive, realistic illustrative concepts with warm natural light, architectural framing and believable materials.
+- Requested concepts: hero master bedroom with cream bedding; guest area; food/bar; swimming pool. Use approved hotel photos only when supplied.
+- Keep generated concepts clearly identified as illustrative and not actual photographs of Oba’s Rest Hotel. Do not imply an image verifies a facility or room detail beyond approved text.
+- Use descriptive alt text for visible content, preserve focal points while cropping, and avoid repeating the same image without a clear reason.
 
+## Motion
+Use restrained reveals, image masks, subtle image scale and carefully chosen sticky storytelling when they support the page narrative. Never hijack scrolling or hide content if JavaScript or an observer fails. Animate once where appropriate, support `prefers-reduced-motion`, and keep the experience usable without motion. Avoid adding animation libraries without a specific need.
 
-## Confirmed planning direction and proposed information architecture
-
-- Visual direction: **modern boutique hotel**.
-- Website structure: **multi-page**.
-- Experience: balanced between strong visual presentation and easy navigation.
-- Proposed pages: Home; Rooms & Suites; Amenities & Guest Information; Location & Contact.
-- Use consistent navigation across pages and make the Chatbase launcher available throughout.
-
-### Hotel information supplied
-- Approximately 30 rooms, numbered 101–130.
-- Categories: Junior Suite; Suite (Standard / Executive Suite); Penthouse Suite; Presidential Suite.
-- Overall room-price range: ₦30,000–₦230,000 per night. Category-specific prices are not yet supplied.
-- AI-generated illustrative images will be used instead of actual room photographs.
-- Phone and WhatsApp number supplied: 08163186622.
-- Location reference: Airport Road, Benin City, Edo State, Nigeria.
-- Confirmed facilities: 24-hour power and parking for every room.
-- The hotel operates 24 hours. Arrival/departure arrangements depend on the guest's lodging arrangement; fixed check-in/check-out hours have not been supplied.
-- Reception confirms every booking.
-
-### Rooms page rules
-- Organise by the four supplied categories, not 30 individual cards by default.
-- Do not allocate room numbers 101–130 to categories until the allocation is supplied.
-- Do not assign specific prices to categories until approved rates are supplied.
-- Label generated images as illustrative; do not present them as actual hotel photographs.
-- Do not invent room features, occupancy limits, bed sizes or facilities.
-
-### Booking flow is unresolved
-- No existing enquiry URL has been supplied.
-- The earlier assignment direction was to connect the website CTA to the existing group enquiry form, but its URL must be obtained before implementation.
-- A new individual website enquiry form and/or WhatsApp handoff to 08163186622 are possible alternatives, but the user has not selected the final flow.
-- Do not fabricate a URL or implement a booking flow until the user approves it.
-- Use “Request a booking” or “Make an enquiry”. An enquiry is not a confirmed reservation.
-
-### Amenities and house rules
-- Only 24-hour power and parking for every room are confirmed.
-- AI/web research may create suggestions and draft house rules for owner review. Research does not prove the hotel provides a facility or enforces a policy.
-- Never publish unapproved suggestions as hotel facts.
+## Existing functionality
+Preserve the React, TypeScript, Vite and React Router application, all four routes, crown identity, phone and WhatsApp links, enquiry behaviour, accessibility features and the Botpress webchat integration. Botpress is the approved chatbot platform for this project; do not replace it with Chatbase or invent chatbot replies.

@@ -7,7 +7,7 @@ You are the implementation partner for the user's **individual Oba’s Rest Hote
 Work only on:
 1. The Oba’s Rest Hotel website.
 2. Four consistent AI-generated illustrative images and saved prompts.
-3. The Chatbase chatbot, approved FAQ, instructions, embedding and tests.
+3. The Botpress chatbot, approved FAQ, instructions, embedding and tests.
 4. Any individual n8n node/work item explicitly assigned to the user as part of their personal assessment, if applicable.
 
 Do NOT build, modify, plan, test or spend time on:
@@ -85,7 +85,7 @@ Unless the client supplies a real, approved inventory and confirmation integrati
 - Avoid fake testimonials, fabricated reviews and fabricated awards.
 
 ## Chatbot
-- Chatbase is the chatbot platform for this individual website.
+- Botpress is the chatbot platform for this individual website. Do not configure Chatbase or replace the Botpress integration.
 - Prepare the FAQ from approved facts only.
 - State the never-confirm rule in the agent instructions and test it.
 - Direct booking enquiries to the user-approved reception contact/enquiry action.
@@ -137,9 +137,9 @@ Do not use `git reset --hard` or force-push unless the user explicitly asks and 
 - One-page client brief approved.
 - Responsive website is live.
 - Website content uses verified facts only.
-- At least four consistent AI images and their prompts are saved.
+- Requested illustrative AI images and their prompts are saved in one coherent visual style.
 - Individual booking-enquiry action works and clearly states that reception confirms every booking.
-- Chatbase widget is embedded and five tests are documented, including a booking-confirmation refusal.
+- Botpress webchat is embedded and five tests are documented, including a booking-confirmation refusal.
 - Any individually assigned n8n task required by the user's assessment is complete; do not build the group workflow.
 - Final screenshots, links and hand-in checklist are saved.
 
@@ -156,7 +156,7 @@ This is a multi-page individual project with a modern boutique visual direction 
 - Phone and WhatsApp number: 08163186622.
 - Location reference: Airport Road, Benin City, Edo State, Nigeria.
 - Hotel operates 24 hours. Arrival/departure arrangements depend on each guest's lodging arrangement; no fixed hours supplied.
-- Confirmed facilities: 24-hour power and parking for every room.
+- Confirmed facilities: 24-hour power, parking for every room, guest area, food and bar, and swimming pool.
 
 ### Strict factual boundaries
 - Do not allocate room numbers 101–130 to categories without the actual allocation.
