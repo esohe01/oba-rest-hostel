@@ -1,79 +1,80 @@
 # Oba’s Rest Hotel — illustrative image prompts
 
-These prompts are for representative AI-generated concepts, not photographs of Oba’s Rest Hotel. No images were generated in this stage because the image-generation tool is unavailable in this session. Save generated assets in this folder after generation, using the filenames below. Keep the visible “Illustrative image” labels when adding them to the website.
+These are representative AI-generated concepts, not photographs of Oba’s Rest Hotel. The guest area, food/bar, and swimming pool are confirmed facilities; the images must not suggest unconfirmed layouts, services, furnishings or specifications. Use these files after generation: `hero-bedroom.png`, `guest-area.png`, `food-bar.png`, `swimming-pool.png`. Existing approved illustrative room images remain separate.
 
 ## Shared art direction
 
-Use a consistent contemporary Nigerian boutique-hospitality visual style across all four images: believable architecture and materials, warm natural light, a restrained palette of warm ivory, soft sand, deep navy and muted brass, calm editorial composition, premium but realistic. Do not depict a specific real hotel or imply that any unconfirmed facility belongs to Oba’s Rest Hotel. No people, text, logos, signs, watermarks, exaggerated luxury or distorted architecture.
+Photorealistic editorial hospitality photography; architectural and calm, with believable materials, natural warm daylight and a minimalist luxury mood. Use a restrained olive, soft sage, warm ivory, stone and espresso palette. Do not add a logo, hotel signage, text, watermark, people, unsupported amenities or fantastical architecture. Each output is an illustrative concept, not an actual hotel photograph.
 
-## 1. Home hero / reception
+## 1. Homepage hero — minimalist master bedroom
 
-Suggested filename: `hero-reception.png`
-Use: wide home-page hero visual.
+Filename: `hero-bedroom.png`
+Use: edge-to-edge homepage hero background.
 
 ```text
 Use case: photorealistic-natural
-Asset type: wide hero image for the Oba’s Rest Hotel website
-Primary request: create a representative visual concept of a welcoming contemporary Nigerian hotel reception or entrance for a calm modern boutique hotel website. This is not a photograph of Oba’s Rest Hotel and must not be presented as one.
-Scene/backdrop: a plausible Benin City hospitality setting, with understated contemporary Nigerian design cues and realistic architectural materials.
-Style/medium: editorial hospitality photography, natural texture, premium but believable.
-Composition/framing: wide landscape frame, balanced architecture, clear visual focus, no reserved text area required.
-Lighting/mood: warm natural morning light, calm and welcoming.
-Color palette: warm ivory, soft sand, deep navy and restrained muted brass.
-Constraints: no identifiable real property, no hotel name, logo, text, sign, people, invented amenities, watermark or unrealistic luxury claim.
-Avoid: distorted doors or windows, excessive gold, dramatic resort features, pool, restaurant, gym, or other unconfirmed facilities.
+Asset type: wide cinematic homepage hero for a boutique hotel website
+Primary request: create a representative minimalist master bedroom concept with a calm, welcoming hotel-room atmosphere. Bright warm neutrals, not overexposed.
+Scene/backdrop: contemporary hotel bedroom with a composed architectural interior, cream bedsheet and off-white duvet, understated headboard, natural tactile finishes and limited uncluttered details.
+Style/medium: realistic editorial hospitality interior photography, refined and believable.
+Composition/framing: wide landscape 16:9 framing, balanced room view, bed clearly visible and central enough to remain legible when cropped for mobile; no text-safe panel or typography in the image.
+Lighting/mood: soft natural morning light, warm but restrained, softly shaded areas with readable detail.
+Color palette: warm ivory, cream, light stone, muted olive and natural wood.
+Materials/textures: cotton bedding, linen-like textiles, matte wood and subtle stone.
+Constraints: representative AI concept only, not a depiction of the real Oba’s Rest Hotel; no people, signage, logos, words, watermark, bright white clipping, extreme luxury props or added facility claims.
+Avoid: strong amber cast, dark moody exposure, oversaturation, busy decor, distorted furniture or architecture.
 ```
 
-## 2. Junior Suite
+## 2. Guest area
 
-Suggested filename: `junior-suite.png`
-Use: Junior Suite category card.
+Filename: `guest-area.png`
+Use: homepage guest-area editorial section.
 
 ```text
 Use case: photorealistic-natural
-Asset type: representative image for the Junior Suite category on a hotel website
-Primary request: create a representative concept of a comfortable contemporary hotel guest room for the Junior Suite category. The image is illustrative only and is not an actual room at Oba’s Rest Hotel.
-Scene/backdrop: a simple, plausible hotel-room interior in southern Nigeria, without distinctive claims about the real property.
-Style/medium: editorial hospitality interior photography, natural materials, realistic and restrained.
-Composition/framing: landscape interior view with a neat, balanced composition.
-Lighting/mood: soft warm daylight, restful and calm.
-Color palette: warm ivory, soft sand, subtle deep-navy details and restrained muted brass.
-Constraints: no text, logo, people, watermark, room number, price, unconfirmed amenity or exact floor plan.
-Avoid: oversized suites, jacuzzi, balcony, kitchenette, desk, multiple beds, exaggerated luxury, or any feature that could be read as confirmed for the hotel.
+Asset type: wide editorial image for a confirmed hotel guest-area showcase
+Primary request: create an illustrative concept of a calm shared guest area in a contemporary Nigerian boutique hotel.
+Scene/backdrop: a modest, welcoming shared interior with considered seating and architectural framing; do not imply a specific layout at the real property.
+Style/medium: realistic editorial hospitality photography with natural material detail.
+Composition/framing: wide landscape, spacious and asymmetrical, focal architectural details visible.
+Lighting/mood: soft natural daylight, calm and refined.
+Color palette: warm ivory, muted olive, soft sage, stone and espresso.
+Constraints: illustrative concept, not a photo of Oba’s Rest Hotel; no text, logo, people, watermark or claims about services or furnishings.
+Avoid: excessive luxury, restaurant or bar cues, pool, spa, gym, conference room or other unsupported facility claims.
 ```
 
-## 3. Standard / Executive Suite
+## 3. Food and bar
 
-Suggested filename: `standard-executive-suite.png`
-Use: Suite category card representing Standard / Executive Suite options.
+Filename: `food-bar.png`
+Use: homepage food/bar editorial section.
 
 ```text
 Use case: photorealistic-natural
-Asset type: representative image for the Standard / Executive Suite category on a hotel website
-Primary request: create a representative concept of a polished contemporary hotel suite interior. It must remain illustrative and must not be described as an actual room at Oba’s Rest Hotel or as a precise depiction of either suite option.
-Scene/backdrop: a plausible contemporary Nigerian hotel guest-room setting with realistic furnishings and materials.
-Style/medium: editorial hospitality interior photography, elegant but believable.
-Composition/framing: landscape view, clear room composition, no text overlay.
-Lighting/mood: warm natural light, calm and inviting.
-Color palette: warm ivory, soft sand, deep navy accents and restrained muted brass.
-Constraints: no text, logo, people, watermark, room number, price, occupancy claim, or unconfirmed facility.
-Avoid: dramatic luxury, oversized spaces, swimming pool, spa, kitchenette, or distinctive feature claims.
+Asset type: wide editorial image representing the confirmed food and bar facility
+Primary request: create an illustrative food-and-bar hospitality concept with atmospheric but readable styling.
+Scene/backdrop: an elegant, realistic hotel dining/bar interior with a composed table setting and restrained counter detail; do not depict a known venue or specific menu.
+Style/medium: believable editorial hospitality photography, natural material and food detail.
+Composition/framing: wide landscape composition, asymmetric and visually calm; avoid close-up product-card framing.
+Lighting/mood: warm soft ambient light with daylight balance, never too dark.
+Color palette: warm ivory, olive, stone, espresso and natural wood.
+Constraints: illustrative concept, not a photo of Oba’s Rest Hotel; no text, logo, people, watermark, branded bottles, menu, prices or unconfirmed services.
+Avoid: party scenes, alcohol branding, buffet claims, signature dishes, exaggerated luxury or crowded compositions.
 ```
 
-## 4. Penthouse / Presidential Suite
+## 4. Swimming pool
 
-Suggested filename: `premium-suite.png`
-Use: representative image shared by the Penthouse Suite and Presidential Suite cards.
+Filename: `swimming-pool.png`
+Use: wide homepage swimming-pool feature.
 
 ```text
 Use case: photorealistic-natural
-Asset type: representative image for the Penthouse Suite and Presidential Suite categories on a hotel website
-Primary request: create one representative concept of a refined contemporary hotel suite interior that can illustrate the Penthouse Suite and Presidential Suite categories. It is illustrative only, not a photograph or verified depiction of Oba’s Rest Hotel.
-Scene/backdrop: a plausible Nigerian boutique-hotel suite interior with understated, realistic finishes and furnishings.
-Style/medium: editorial hospitality interior photography, premium but realistic, consistent with the other three image prompts.
-Composition/framing: landscape interior composition with natural perspective and no text overlay.
-Lighting/mood: soft warm daylight, quiet and composed.
-Color palette: warm ivory, soft sand, subtle deep navy and restrained muted brass.
-Constraints: no text, logo, people, watermark, room number, price, occupancy claim, or unconfirmed facility.
-Avoid: palace styling, excessive marble or gold, private pool, terrace, jacuzzi, panoramic city view, or other unconfirmed features.
+Asset type: cinematic wide image representing the confirmed hotel swimming pool
+Primary request: create an illustrative concept of a calm, realistic hotel swimming pool with elegant architectural framing.
+Scene/backdrop: a restrained pool setting with believable water, surrounding materials and quiet architectural details; do not imply the real hotel's exact pool size or design.
+Style/medium: realistic editorial hospitality photography, not a rendered fantasy resort.
+Composition/framing: wide landscape, reflective water and a strong simple composition that can crop responsively.
+Lighting/mood: soft daylight, calm and balanced, with natural reflections.
+Color palette: muted olive, sage, warm stone, ivory and subtle water tones.
+Constraints: illustrative concept, not a photo of Oba’s Rest Hotel; no text, logo, people, watermark, slides, spa, ocean, resort landscape or unsupported pool facilities.
+Avoid: neon blue water, dramatic infinity edges, tropical resort setting, excessive brightness or exaggerated luxury.
 ```
