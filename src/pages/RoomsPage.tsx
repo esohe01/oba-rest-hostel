@@ -19,19 +19,19 @@ export function RoomsPage() {
   return (
     <>
       <PageIntro eyebrow="Stay" title="Rooms & Suites" description="Explore the room categories at Oba’s Rest Hotel. Contact reception for the details that apply to your stay." />
-      <section className="section-space">
+      <section className="rooms-editorial section-space">
         <ContentContainer>
           <SectionHeading eyebrow="Room categories" title="Choose a category to ask about" description="Room imagery on this page is illustrative. Specific room features, rates and availability are confirmed by reception." />
-          <div className="room-card-grid">
+          <div className="rooms-editorial__list">
             {roomTypes.map((room, index) => (
-              <article className={`room-card ${room.presentation ?? ''}`} key={room.name}>
+              <article className={`room-card rooms-editorial__row ${index % 2 ? 'rooms-editorial__row--reverse' : ''} ${room.presentation ?? ''}`} key={room.name}>
                 <IllustrativeImageSlot title={room.name} variant={room.variant} src={room.image} alt={room.alt} objectPosition={room.objectPosition} compact />
                 <div className="room-card__body">
                   <span className="room-card__number">0{index + 1}</span>
                   <h3>{room.name}</h3>
                   {room.detail && <p className="room-card__variant">{room.detail}</p>}
-                  <p>Contact reception for details and the rate for your dates.</p>
-                  <EnquiryLink appearance="quiet">Ask reception</EnquiryLink>
+                  <p>Ask reception about this category, its details and the rate for your dates.</p>
+                  <EnquiryLink appearance="quiet" openChat>Make an enquiry</EnquiryLink>
                 </div>
               </article>
             ))}

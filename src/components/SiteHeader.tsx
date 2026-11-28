@@ -1,12 +1,12 @@
 import { useState } from 'react'
-import { Link, NavLink, useLocation } from 'react-router'
+import { NavLink, useLocation } from 'react-router'
 import crownLogo from '../assets/oba-crown-logo.png'
 import { EnquiryLink } from './EnquiryLink'
 
 const navigation = [
   { label: 'Home', to: '/' },
   { label: 'Rooms & Suites', to: '/rooms' },
-  { label: 'Explore', to: '/#home-rooms' },
+  { label: 'Experience', to: '/#home-guest-area' },
   { label: 'Amenities', to: '/amenities' },
   { label: 'Contact', to: '/contact' },
 ]
@@ -34,7 +34,7 @@ export function SiteHeader() {
         </button>
         <nav id="primary-navigation" className={`primary-nav${menuOpen ? ' is-open' : ''}`} aria-label="Main navigation">
           {navigation.map(({ label, to }) => to.includes('#') ? (
-            <Link key={to} to={to} className="primary-nav__link" onClick={() => setMenuOpen(false)}>{label}</Link>
+            <a key={to} href={to} className="primary-nav__link" onClick={() => setMenuOpen(false)}>{label}</a>
           ) : (
             <NavLink
               key={to}

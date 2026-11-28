@@ -6,6 +6,9 @@ import { SectionHeading } from '../components/SectionHeading'
 const facilities = [
   { number: '01', title: '24-hour power', detail: 'Power is available throughout the day and night.' },
   { number: '02', title: 'Parking for every room', detail: 'Parking is available for every room.' },
+  { number: '03', title: 'Guest area', detail: 'A guest area is available at the hotel. Contact reception for details.' },
+  { number: '04', title: 'Food & bar', detail: 'Food and bar facilities are available at the hotel. Contact reception for details.' },
+  { number: '05', title: 'Swimming pool', detail: 'A swimming pool is available at the hotel. Contact reception for details.' },
 ]
 
 export function AmenitiesPage() {
@@ -19,7 +22,7 @@ export function AmenitiesPage() {
       <section className="section-space">
         <ContentContainer>
           <SectionHeading eyebrow="Confirmed facilities" title="The essentials" description="These are the facilities confirmed for the hotel." />
-          <div className="facility-grid">
+          <div className="facility-grid facility-grid--editorial">
             {facilities.map((facility) => (
               <article className="facility-card" key={facility.number}>
                 <span className="facility-card__number">{facility.number}</span>
