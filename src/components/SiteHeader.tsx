@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { NavLink, useLocation } from 'react-router'
 import crownLogo from '../assets/oba-crown-logo.png'
 import { EnquiryLink } from './EnquiryLink'
@@ -14,9 +14,22 @@ const navigation = [
 export function SiteHeader() {
   const [menuOpen, setMenuOpen] = useState(false)
   const isHome = useLocation().pathname === '/'
+  const [isScrolled, setIsScrolled] = useState(false)
+
+  useEffect(() => {
+    if (!isHome) {
+      setIsScrolled(false)
+      return
+    }
+
+    const updateScrollState = () => setIsScrolled(window.scrollY > 24)
+    updateScrollState()
+    window.addEventListener('scroll', updateScrollState, { passive: true })
+    return () => window.removeEventListener('scroll', updateScrollState)
+  }, [isHome])
 
   return (
-    <header className={`site-header${isHome ? ' site-header--home' : ''}`}>
+    <header className={`site-header${isHome ? ' site-header--home' : ''}${isHome && isScrolled ? ' site-header--scrolled' : ''}`}>
       <div className="site-header__inner">
         <NavLink className="brand" to="/" aria-label="Oba’s Rest Hotel home">
           <img className="brand__crown" src={crownLogo} alt="" aria-hidden="true" />

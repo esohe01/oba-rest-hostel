@@ -32,7 +32,8 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline-color: va
 
 /* Compact, calm shared navigation. */
 .site-header { z-index: 10; border-bottom-color: rgb(52 42 34 / 12%); background: var(--color-ivory); }
-.site-header--home { position: absolute; inset: 0 0 auto; background: linear-gradient(180deg, rgb(28 32 24 / 58%), transparent); border-bottom-color: rgb(255 254 250 / 20%); }
+.site-header--home { position: fixed; inset: 0 0 auto; background: linear-gradient(180deg, rgb(28 32 24 / 58%), transparent); border-bottom-color: rgb(255 254 250 / 20%); transition: background 220ms ease, box-shadow 220ms ease; }
+.site-header--home.site-header--scrolled { background: var(--color-deep-olive); border-bottom-color: rgb(243 240 231 / 12%); box-shadow: 0 8px 24px rgb(0 0 0 / 12%); }
 .site-header__inner { min-height: 5rem; gap: clamp(1rem, 2vw, 2rem); }
 .brand { color: var(--color-deep-olive); gap: .55rem; }
 .site-header--home .brand, .site-header--home .primary-nav__link { color: var(--color-white); }
@@ -298,7 +299,7 @@ h2 { font-size: clamp(2.7rem, 5.1vw, 5.2rem); letter-spacing: -.035em; line-heig
 @media (max-width: 760px) {
   .content-container, .site-header__inner, .site-footer__inner { width: min(calc(100% - 2rem), var(--content-width)); }
   .site-header__inner { min-height: 4.5rem; }
-  .site-header--home { position: absolute; }
+  .site-header--home { position: fixed; }
   .page-intro { width: min(calc(100% - 2rem), 850px); padding-block: 6.5rem 3.5rem; }
   .page-intro h1 { font-size: clamp(3rem, 13vw, 4.6rem); }
   .rooms-editorial__row, .rooms-editorial__row--reverse { grid-template-columns: minmax(0, 1fr); gap: 1.25rem; }

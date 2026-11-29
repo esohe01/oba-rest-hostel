@@ -5,7 +5,7 @@ import { CountUpNumber } from '../components/CountUpNumber'
 import { EnquiryLink } from '../components/EnquiryLink'
 import { FoodBarCard } from '../components/FoodBarCard'
 import { IllustrativeImageSlot } from '../components/IllustrativeImageSlot'
-import heroImage from '../assets/images/hero.jpg'
+import heroImage from '../assets/images/homepage-hero.png'
 import juniorSuiteImage from '../assets/images/junior-suite.jpg'
 import standardSuiteImage from '../assets/images/standard-executive-suite.jpg'
 import premiumSuiteImage from '../assets/images/penthouse-presidential-suite.jpg'
@@ -78,7 +78,7 @@ export function HomePage() {
             title="Hotel reception"
             variant="lobby"
             src={heroImage}
-            alt="Illustrative concept of a hotel reception with warm wood walls, a stone counter and pendant lights; not an actual hotel photograph."
+            alt="An elegant hotel lounge with deep brown sofas, a dining table, warm wood finishes and low evening lighting."
             priority
             showCaption={false}
           />
@@ -91,7 +91,6 @@ export function HomePage() {
             <div className="home-hero__actions">
               <a className="home-hero__explore" href="#home-rooms">Explore rooms <span aria-hidden="true">↓</span></a>
             </div>
-            <p className="home-hero__assurance">A request is not a confirmed booking. Reception checks availability and confirms every booking.</p>
           </div>
           <a className="home-hero__scroll" href="#home-welcome" aria-label="Scroll to discover the hotel">
             <span>Discover Oba’s Rest</span><span aria-hidden="true">↓</span>
