@@ -6,9 +6,9 @@ import { SectionHeading } from '../components/SectionHeading'
 const facilities = [
   { number: '01', title: '24-hour power', detail: 'Power is available throughout the day and night.' },
   { number: '02', title: 'Parking for every room', detail: 'Parking is available for every room.' },
-  { number: '03', title: 'Guest area', detail: 'A guest area is available at the hotel. Contact reception for details.' },
-  { number: '04', title: 'Food & bar', detail: 'Food and bar facilities are available at the hotel. Contact reception for details.' },
-  { number: '05', title: 'Swimming pool', detail: 'A swimming pool is available at the hotel. Contact reception for details.' },
+  { number: '03', title: 'Guest area', detail: 'A warm, welcoming place to gather, pause and enjoy a calm moment during your stay.' },
+  { number: '04', title: 'Food & bar', detail: 'Enjoy continental and intercontinental dishes prepared by our professional culinary team, with a warm welcome fit for royalty.' },
+  { number: '05', title: 'Swimming pool', detail: 'A peaceful place to unwind, take a refreshing swim and enjoy an unhurried moment.' },
 ]
 
 export function AmenitiesPage() {

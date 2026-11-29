@@ -3,18 +3,30 @@ import { Link } from 'react-router'
 import { ContentContainer } from '../components/ContentContainer'
 import { CountUpNumber } from '../components/CountUpNumber'
 import { EnquiryLink } from '../components/EnquiryLink'
+import { FoodBarCard } from '../components/FoodBarCard'
 import { IllustrativeImageSlot } from '../components/IllustrativeImageSlot'
 import heroImage from '../assets/images/hero.jpg'
 import juniorSuiteImage from '../assets/images/junior-suite.jpg'
 import standardSuiteImage from '../assets/images/standard-executive-suite.jpg'
 import premiumSuiteImage from '../assets/images/penthouse-presidential-suite.jpg'
 import penthouseSuiteImage from '../assets/images/penthouse-suite.jpg'
+import swimmingPoolImage from '../assets/images/swimming-pool-concept.jpg'
+import foodBarSeatingImage from '../assets/images/food-bar-seating.jpg'
+import foodBarCounterImage from '../assets/images/food-bar-counter.jpg'
+import foodBarLoungeImage from '../assets/images/food-bar-lounge.jpg'
+import guestAreaImage from '../assets/images/guest-area-lobby.png'
 
 const roomTypes = [
   { name: 'Junior Suite', image: juniorSuiteImage },
   { name: 'Suite', detail: 'Standard / Executive Suite', image: standardSuiteImage },
   { name: 'Penthouse Suite', image: penthouseSuiteImage },
   { name: 'Presidential Suite', image: premiumSuiteImage },
+]
+
+const foodBarCards = [
+  { image: foodBarSeatingImage, alt: 'Illustrative dining and seating area with tables, upholstered chairs and warm lighting.' },
+  { image: foodBarCounterImage, alt: 'Illustrative bar interior with a copper-toned counter and surrounding dining seats.' },
+  { image: foodBarLoungeImage, alt: 'Illustrative hotel lounge with patterned seating, tables and warm neutral finishes.' },
 ]
 
 export function HomePage() {
@@ -92,7 +104,7 @@ export function HomePage() {
           <p className="home-welcome__index" data-home-reveal="eyebrow">01 <span>—</span> A warm welcome</p>
           <h2 data-home-reveal="headline">A calm place to settle into Benin City.</h2>
           <div className="home-welcome__copy" data-home-reveal="copy">
-            <p>At Oba’s Rest Hotel, begin with the room category that suits your plans. Reception can help with the details of your stay.</p>
+            <p>At Oba’s Rest Hotel, a warm welcome and a calm atmosphere set the tone for your time in Benin City.</p>
             <Link className="home-welcome__link" to="/amenities">What to know before you arrive <span aria-hidden="true">↗</span></Link>
           </div>
         </ContentContainer>
@@ -105,7 +117,7 @@ export function HomePage() {
               <p className="home-rooms__eyebrow" data-home-reveal="eyebrow">02 <span>—</span> Rooms & suites</p>
               <h2 id="home-rooms-title" data-home-reveal="headline">Find the room category for your stay.</h2>
             </div>
-            <p data-home-reveal="copy">Room images are illustrative concepts, not photographs of Oba’s Rest Hotel. Reception can confirm category details and rates for your dates.</p>
+            <p data-home-reveal="copy">Explore four room categories, from Junior Suite to Presidential Suite. The room images are illustrative concepts, not photographs of Oba’s Rest Hotel.</p>
           </div>
 
           <div className="home-rooms__story">
@@ -156,35 +168,44 @@ export function HomePage() {
           <div className="home-facility-story__copy">
             <p className="home-facility-story__eyebrow" data-home-reveal="eyebrow">03 <span>—</span> Guest area</p>
             <h2 id="guest-area-title" data-home-reveal="headline">A place to gather, pause and feel at ease.</h2>
-            <p data-home-reveal="copy">The guest area is part of the hotel experience. Contact reception for details about the facilities available during your stay.</p>
+            <p data-home-reveal="copy">Settle into a warm, welcoming guest area, a comfortable place to gather, pause and enjoy a calm moment during your stay.</p>
           </div>
-          <figure className="facility-visual facility-visual--guest" data-home-reveal="image" aria-label="Guest area illustrative concept pending photography">
-            <span className="facility-visual__status">Guest area · Concept image pending</span>
+          <figure className="facility-visual facility-visual--guest" data-home-reveal="image">
+            <img className="facility-visual__image" src={guestAreaImage} alt="Illustrative hotel lobby with reception desk, lounge seating and warm lighting." loading="lazy" decoding="async" />
+            <figcaption className="facility-visual__status">Illustrative guest-area concept</figcaption>
           </figure>
         </ContentContainer>
       </section>
 
       <section id="home-food" className="home-facility-story home-facility-story--food" aria-labelledby="food-title">
         <ContentContainer className="home-facility-story__layout home-facility-story__layout--reverse">
-          <figure className="facility-visual facility-visual--food" data-home-reveal="image" aria-label="Food and bar illustrative concept pending photography">
-            <span className="facility-visual__status">Food & bar · Concept image pending</span>
-          </figure>
+          <div className="food-gallery-wrap">
+            <div className="food-card-row" role="group" aria-label="Illustrative food and bar concepts">
+              {foodBarCards.map((card, index) => (
+                <FoodBarCard key={card.alt} image={card.image} alt={card.alt} revealIndex={index} featured={index === 1} />
+              ))}
+            </div>
+            <p className="food-gallery__disclosure">Illustrative concepts · Not photographs of Oba’s Rest Hotel</p>
+          </div>
           <div className="home-facility-story__copy">
             <p className="home-facility-story__eyebrow" data-home-reveal="eyebrow">04 <span>—</span> Food & bar</p>
             <h2 id="food-title" data-home-reveal="headline">Food and bar at Oba’s Rest.</h2>
-            <p data-home-reveal="copy">Food and bar are available at the hotel. Please contact reception for current details.</p>
+            <p data-home-reveal="copy">Enjoy delicious continental and intercontinental dishes prepared by our professional culinary team. At Oba’s Rest, every meal comes with a warm welcome fit for royalty.</p>
           </div>
         </ContentContainer>
       </section>
 
       <section id="home-pool" className="home-pool" aria-labelledby="pool-title">
-        <figure className="facility-visual facility-visual--pool" data-home-reveal="image" aria-label="Swimming pool illustrative concept pending photography">
-          <span className="facility-visual__status">Swimming pool · Concept image pending</span>
-        </figure>
-        <ContentContainer className="home-pool__copy">
-          <p className="home-facility-story__eyebrow" data-home-reveal="eyebrow">05 <span>—</span> Swimming pool</p>
-          <h2 id="pool-title" data-home-reveal="headline">A quieter moment by the water.</h2>
-          <p data-home-reveal="copy">The hotel has a swimming pool. Contact reception for details about access during your stay.</p>
+        <ContentContainer className="home-pool__layout">
+          <div className="home-pool__copy">
+            <p className="home-facility-story__eyebrow" data-home-reveal="eyebrow">05 <span>—</span> Swimming pool</p>
+            <h2 id="pool-title" data-home-reveal="headline">A quieter moment by the water.</h2>
+            <p data-home-reveal="copy">Take a refreshing pause in the swimming pool, a peaceful place to unwind and enjoy an unhurried moment during your stay.</p>
+          </div>
+          <figure className="facility-visual facility-visual--pool" data-home-reveal="image">
+            <img className="facility-visual__image" src={swimmingPoolImage} alt="Illustrative concept of an outdoor swimming pool with palm trees, poolside loungers, and hotel buildings." loading="lazy" decoding="async" />
+            <span className="facility-visual__status">Illustrative concept · Not a photograph of Oba’s Rest Hotel</span>
+          </figure>
         </ContentContainer>
       </section>
 

@@ -18,10 +18,10 @@ const roomTypes: Array<{ name: string; detail?: string; variant: 'junior' | 'sui
 export function RoomsPage() {
   return (
     <>
-      <PageIntro eyebrow="Stay" title="Rooms & Suites" description="Explore the room categories at Oba’s Rest Hotel. Contact reception for the details that apply to your stay." />
+      <PageIntro eyebrow="Stay" title="Rooms & Suites" description="Explore four room categories at Oba’s Rest Hotel, from the Junior Suite to the Presidential Suite." />
       <section className="rooms-editorial section-space">
         <ContentContainer>
-          <SectionHeading eyebrow="Room categories" title="Choose a category to ask about" description="Room imagery on this page is illustrative. Specific room features, rates and availability are confirmed by reception." />
+          <SectionHeading eyebrow="Room categories" title="A room category for your stay" description="Explore the collection through illustrative concepts; these images are not photographs of Oba’s Rest Hotel." />
           <div className="rooms-editorial__list">
             {roomTypes.map((room, index) => (
               <article className={`room-card rooms-editorial__row ${index % 2 ? 'rooms-editorial__row--reverse' : ''} ${room.presentation ?? ''}`} key={room.name}>
@@ -30,8 +30,6 @@ export function RoomsPage() {
                   <span className="room-card__number">0{index + 1}</span>
                   <h3>{room.name}</h3>
                   {room.detail && <p className="room-card__variant">{room.detail}</p>}
-                  <p>Ask reception about this category, its details and the rate for your dates.</p>
-                  <EnquiryLink appearance="quiet" openChat>Make an enquiry</EnquiryLink>
                 </div>
               </article>
             ))}
