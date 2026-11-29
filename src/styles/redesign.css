@@ -282,6 +282,138 @@ h2 { font-size: clamp(2.7rem, 5.1vw, 5.2rem); letter-spacing: -.035em; line-heig
   .homepage .home-hero__assurance { max-width: 18rem; }
 }
 
+/* Phone layouts keep the hero legible and give the room story enough space. */
+@media (max-width: 760px) {
+  .site-main { width: 100vw; max-width: 100vw; min-width: 0; }
+  .site-main > .homepage { flex: 0 0 100vw; width: 100vw; min-width: 0; max-width: 100vw; }
+
+  .site-header--home .site-header__inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: .5rem;
+  }
+  .site-header--home .primary-nav__toggle {
+    display: inline-flex;
+    grid-column: 2;
+    grid-row: 1;
+    width: 2.75rem;
+    min-width: 2.75rem;
+    min-height: 2.75rem;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+  }
+  .site-header--home .primary-nav {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    width: 100%;
+  }
+  .site-header--home .primary-nav__link { min-height: 2.75rem; font-size: .82rem; }
+
+  .homepage .home-hero__grid {
+    width: 100%;
+    max-width: 100%;
+    padding: 6.25rem 1.25rem 5rem;
+  }
+  .homepage .home-hero__copy {
+    position: relative;
+    left: calc((100vw - 100%) / 2);
+    width: min(100%, 100vw);
+    min-width: 0;
+    padding: 0;
+  }
+  .homepage .home-hero__copy h1 {
+    width: 100%;
+    min-width: 0;
+    font-size: clamp(1rem, 5vw, 1.35rem);
+    letter-spacing: .012em;
+    line-height: 1.2;
+    white-space: nowrap;
+  }
+  .homepage .home-hero__description {
+    width: min(100%, calc(100vw - 3rem));
+    max-width: 23rem;
+    margin-top: 1.1rem;
+    font-size: 1rem;
+    line-height: 1.6;
+    text-wrap: balance;
+    overflow-wrap: anywhere;
+  }
+  .homepage .home-hero__actions { margin-top: 1.5rem; }
+  .homepage .home-hero__scroll {
+    right: auto;
+    bottom: calc(1.25rem + env(safe-area-inset-bottom));
+    left: 50%;
+    transform: translateX(-50%);
+    white-space: nowrap;
+  }
+
+  .homepage .home-rooms__story {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.25rem;
+  }
+  .homepage .home-rooms__visual {
+    position: sticky;
+    z-index: 2;
+    top: 4.75rem;
+    display: block;
+    width: 100%;
+    align-self: start;
+    margin: 0;
+  }
+  .homepage .home-rooms__image-stack { aspect-ratio: 4 / 3; }
+  .homepage .home-rooms__visual figcaption {
+    flex-wrap: wrap;
+    gap: .3rem .75rem;
+    padding-block: .6rem;
+    font-size: .72rem;
+    line-height: 1.45;
+  }
+  .homepage .home-room-list__item {
+    grid-template-columns: 2rem minmax(0, 1fr);
+    align-items: start;
+    gap: .75rem;
+    min-height: 0;
+    padding-block: 1.15rem;
+  }
+  .homepage .home-room-list__number { padding-top: .45rem; font-size: .74rem; }
+  .homepage .home-room-list__name { font-size: clamp(1.65rem, 7vw, 2.15rem); line-height: 1.08; }
+  .homepage .home-room-list__detail { margin-top: .35rem; font-size: .84rem; line-height: 1.5; }
+  .homepage .home-room-list__action { gap: .4rem; margin-top: .75rem; font-size: .8rem; }
+  .homepage .home-room-list__thumbnail { display: none; }
+
+  .homepage .home-welcome h2,
+  .homepage .home-rooms__heading h2,
+  .homepage .home-facility-story__copy h2,
+  .homepage .home-pool__copy h2,
+  .homepage .home-essentials__intro h2,
+  .homepage .home-contact__invitation h2 { text-wrap: balance; }
+  .homepage .home-facility-story__copy > p:last-child,
+  .homepage .home-pool__copy > p:last-child,
+  .homepage .home-contact__invitation > p:not(.home-contact__eyebrow) { font-size: 1rem; line-height: 1.7; }
+  .homepage .facility-visual__status { max-width: calc(100% - 2rem); font-size: .72rem; line-height: 1.45; }
+}
+
+@media (max-width: 560px) {
+  .facility-grid--editorial { grid-template-columns: minmax(0, 1fr); }
+  .facility-grid--editorial .facility-card,
+  .facility-grid--editorial .facility-card:nth-child(4),
+  .facility-grid--editorial .facility-card:nth-child(5) {
+    display: grid;
+    grid-template-columns: 2rem minmax(0, 1fr);
+    grid-template-areas: 'number title' 'symbol detail';
+    column-gap: 1rem;
+    min-height: 0;
+    padding: 1.1rem 0 1.35rem;
+  }
+  .facility-grid--editorial .facility-card__number { grid-area: number; }
+  .facility-grid--editorial .facility-card__symbol { grid-area: symbol; margin: .7rem 0 0; }
+  .facility-grid--editorial .facility-card h3 { grid-area: title; max-width: none; font-size: 1.8rem; line-height: 1.1; }
+  .facility-grid--editorial .facility-card p { grid-area: detail; max-width: none; margin: .45rem 0 0; font-size: .9rem; line-height: 1.65; }
+}
+
 @media (min-width: 760px) {
   .page-intro { margin-left: max(calc((100% - var(--content-width)) / 2), 1.5rem); }
 }
