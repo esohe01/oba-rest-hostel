@@ -312,21 +312,22 @@ h2 { font-size: clamp(2.7rem, 5.1vw, 5.2rem); letter-spacing: -.035em; line-heig
   .site-header--home .primary-nav__link { min-height: 2.75rem; font-size: .82rem; }
 
   .homepage .home-hero__grid {
-    width: 100%;
-    max-width: 100%;
+    width: 100vw;
+    max-width: 100vw;
+    margin-inline: 0;
     padding: 6.25rem 1.25rem 5rem;
   }
   .homepage .home-hero__copy {
-    position: relative;
-    left: calc((100vw - 100%) / 2);
-    width: min(100%, 100vw);
+    position: static;
+    width: 100%;
     min-width: 0;
+    max-width: 100%;
     padding: 0;
   }
   .homepage .home-hero__copy h1 {
     width: 100%;
     min-width: 0;
-    font-size: clamp(1rem, 5vw, 1.35rem);
+    font-size: clamp(1rem, 4.6vw, 1.25rem);
     letter-spacing: .012em;
     line-height: 1.2;
     white-space: nowrap;
