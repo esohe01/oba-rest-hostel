@@ -21,7 +21,7 @@ export function EnquiryLink({ children, appearance = 'primary', className = '', 
   }
 
   return (
-    <Link className={`enquiry-link enquiry-link--${appearance} ${className}`.trim()} to="/contact" onClick={handleClick}>
+    <Link className={`enquiry-link enquiry-link--${appearance} ${className}`.trim()} to="/contact#enquiry" onClick={handleClick}>
       {children}
       <span aria-hidden="true">↗</span>
     </Link>

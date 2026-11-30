@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Uses the proposed domain. Verify registration and ownership before production deployment. -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://www.obasresthotel.com/</loc></url>
+  <url><loc>https://www.obasresthotel.com/rooms</loc></url>
+  <url><loc>https://www.obasresthotel.com/amenities</loc></url>
+  <url><loc>https://www.obasresthotel.com/contact</loc></url>
+</urlset>

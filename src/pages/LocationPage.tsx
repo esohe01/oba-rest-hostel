@@ -19,9 +19,9 @@ export function LocationPage() {
           </div>
           <div className="contact-card">
             <div className="contact-card__item">
-              <span className="contact-card__label">Address</span>
-              <p>Airport Road<br />Benin City, Edo State<br />Nigeria</p>
-              <span className="contact-card__hint">Contact reception for exact directions.</span>
+              <span className="contact-card__label">Sample address · fictional, not verified</span>
+              <p>Plot 18, Royal Palm Crescent<br />Off Airport Road<br />Benin City, Edo State, Nigeria</p>
+              <span className="contact-card__hint">For design review only. Do not use for travel or directions. Contact reception for the actual hotel location.</span>
             </div>
             <div className="contact-card__item">
               <span className="contact-card__label">Phone</span>

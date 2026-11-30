@@ -3,25 +3,29 @@ type IllustrativeImageSlotProps = {
   variant: 'lobby' | 'junior' | 'suite' | 'premium'
   compact?: boolean
   src?: string
+  mobileSrc?: string
   alt?: string
   objectPosition?: string
   priority?: boolean
   showCaption?: boolean
 }
 
-export function IllustrativeImageSlot({ title, variant, compact = false, src, alt = '', objectPosition = 'center', priority = false, showCaption = true }: IllustrativeImageSlotProps) {
+export function IllustrativeImageSlot({ title, variant, compact = false, src, mobileSrc, alt = '', objectPosition = 'center', priority = false, showCaption = true }: IllustrativeImageSlotProps) {
   return (
     <figure className={`illustration-slot illustration-slot--${variant}${compact ? ' illustration-slot--compact' : ''}`}>
       {src ? (
-        <img
-          className="illustration-slot__image"
-          src={src}
-          alt={alt}
-          loading={priority ? 'eager' : 'lazy'}
-          decoding="async"
-          fetchPriority={priority ? 'high' : 'auto'}
-          style={{ objectPosition }}
-        />
+        <picture className="illustration-slot__picture">
+          {mobileSrc && <source media="(max-width: 760px)" srcSet={mobileSrc} type="image/jpeg" />}
+          <img
+            className="illustration-slot__image"
+            src={src}
+            alt={alt}
+            loading={priority ? 'eager' : 'lazy'}
+            decoding="async"
+            fetchPriority={priority ? 'high' : 'auto'}
+            style={{ objectPosition }}
+          />
+        </picture>
       ) : (
         <div className="illustration-slot__scene" aria-hidden="true">
           <span className="illustration-slot__shape illustration-slot__shape--one" />

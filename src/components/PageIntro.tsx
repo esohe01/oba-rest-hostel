@@ -1,3 +1,5 @@
+import { useEffect } from 'react'
+
 type PageIntroProps = {
   eyebrow: string
   title: string
@@ -5,6 +7,10 @@ type PageIntroProps = {
 }
 
 export function PageIntro({ eyebrow, title, description }: PageIntroProps) {
+  useEffect(() => {
+    document.title = `${title} | Oba’s Rest Hotel`
+  }, [title])
+
   return (
     <section className="page-banner">
       <div className="content-container">

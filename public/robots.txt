@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# Proposed guest-facing domain. Verify registration and ownership before production deployment.
+Sitemap: https://www.obasresthotel.com/sitemap.xml

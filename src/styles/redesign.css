@@ -73,6 +73,8 @@ h2 { font-size: clamp(2.7rem, 5.1vw, 5.2rem); letter-spacing: -.035em; line-heig
 /* Room page: editorial rows with varied proportions instead of repeated cards. */
 .rooms-editorial { padding-top: 1rem; background: var(--color-ivory); }
 .rooms-editorial .section-heading { margin-bottom: clamp(2.5rem, 6vw, 5rem); }
+.sample-content-note { display: grid; gap: .4rem; margin: 1.5rem 0 2rem; border-left: 3px solid var(--color-olive); background: var(--color-stone); padding: 1rem 1.2rem; color: var(--color-espresso); font-size: .86rem; line-height: 1.6; }
+.sample-content-note strong { color: var(--color-deep-olive); font-size: .72rem; letter-spacing: .08em; text-transform: uppercase; }
 .rooms-editorial__list { display: grid; gap: clamp(3.5rem, 8vw, 7rem); }
 .rooms-editorial__row { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(16rem, .72fr); align-items: center; gap: clamp(2rem, 7vw, 7rem); overflow: visible; border: 0; background: transparent; }
 .rooms-editorial__row--reverse { grid-template-columns: minmax(16rem, .72fr) minmax(0, 1.2fr); }
@@ -87,6 +89,8 @@ h2 { font-size: clamp(2.7rem, 5.1vw, 5.2rem); letter-spacing: -.035em; line-heig
 .rooms-editorial__row h3 { margin-top: 1rem; font-size: clamp(2.7rem, 4.6vw, 4.8rem); line-height: .95; }
 .rooms-editorial__row .room-card__variant { margin-top: .65rem !important; color: var(--color-olive) !important; font-size: .83rem; }
 .rooms-editorial__row .room-card__body p:not(.room-card__variant) { max-width: 23rem; margin-top: 1.2rem; color: var(--color-muted); font-size: .91rem; line-height: 1.8; }
+.rooms-editorial__row .room-card__body .room-card__sample-rate { margin-top: 1.1rem; color: var(--color-deep-olive); font-size: .9rem; font-weight: 600; line-height: 1.6; }
+.rooms-editorial__row .room-card__body .room-card__sample-spec { margin-top: .35rem; color: var(--color-muted); font-size: .84rem; line-height: 1.6; }
 .rooms-editorial__row .room-card__body .enquiry-link { margin-top: 1.2rem; }
 .illustration-slot__caption { background: linear-gradient(transparent, rgb(32 37 27 / 72%)); }
 .rate-band { background: var(--color-deep-olive); padding-block: clamp(3rem, 6vw, 5rem); }
@@ -117,6 +121,7 @@ h2 { font-size: clamp(2.7rem, 5.1vw, 5.2rem); letter-spacing: -.035em; line-heig
 /* Contact page closes on an olive field with clear, unambiguous details. */
 .contact-section { background: var(--color-deep-olive); }
 .contact-grid .eyebrow { color: #d2d4c6; }
+.contact-grid .booking-note--light { color: var(--color-ivory); }
 .contact-card { background: var(--color-ivory); }
 .contact-card__item { border-color: rgb(52 42 34 / 18%); }
 .contact-card__label { color: var(--color-olive); }
@@ -152,6 +157,7 @@ h2 { font-size: clamp(2.7rem, 5.1vw, 5.2rem); letter-spacing: -.035em; line-heig
 .homepage h1, .homepage h2, .homepage h3 { color: var(--color-deep-olive); font-family: var(--home-display); }
 .homepage .home-hero { background: #444b39; }
 .homepage .home-hero__visual .illustration-slot__image { filter: saturate(.72) brightness(.76); }
+.illustration-slot__picture { position: absolute; inset: 0; display: block; }
 .homepage .home-hero__visual::after { background: linear-gradient(180deg, rgb(31 36 27 / 48%), rgb(31 36 27 / 21%) 42%, rgb(31 36 27 / 60%)); }
 .homepage .home-hero__copy { padding-top: clamp(4rem, 12vh, 8rem); }
 .homepage .home-hero__location { color: #e4e2d6; }
@@ -193,6 +199,7 @@ h2 { font-size: clamp(2.7rem, 5.1vw, 5.2rem); letter-spacing: -.035em; line-heig
 .homepage .home-facility-story--guest .home-facility-story__copy h2 { color: var(--color-ivory); }
 .homepage .home-facility-story__copy > p:last-child { max-width: 30rem; margin: 1.3rem 0 0; color: var(--color-muted); font-size: .94rem; line-height: 1.85; }
 .homepage .home-facility-story--guest .home-facility-story__copy > p:last-child { color: rgb(243 240 231 / 77%); }
+.homepage .home-experience-disclosure { margin: 0; background: var(--color-deep-olive); padding: .75rem 1.5rem; color: rgb(243 240 231 / 72%); font-size: .7rem; line-height: 1.55; text-align: center; }
 .homepage .facility-visual { position: relative; display: flex; min-height: 25rem; align-items: end; overflow: hidden; margin: 0; background-color: var(--color-sage); }
 .homepage .facility-visual::before, .homepage .facility-visual::after { position: absolute; content: ''; pointer-events: none; }
 .homepage .facility-visual::before { inset: 9% 11% 0; border: 1px solid rgb(243 240 231 / 52%); border-bottom: 0; }

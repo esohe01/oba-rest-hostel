@@ -6,6 +6,7 @@ import { EnquiryLink } from '../components/EnquiryLink'
 import { FoodBarCard } from '../components/FoodBarCard'
 import { IllustrativeImageSlot } from '../components/IllustrativeImageSlot'
 import heroImage from '../assets/images/homepage-hero.png'
+import mobileHeroImage from '../assets/images/homepage-hero-mobile.jpg'
 import juniorSuiteImage from '../assets/images/junior-suite.jpg'
 import standardSuiteImage from '../assets/images/standard-executive-suite.jpg'
 import premiumSuiteImage from '../assets/images/penthouse-presidential-suite.jpg'
@@ -17,10 +18,10 @@ import foodBarLoungeImage from '../assets/images/food-bar-lounge.jpg'
 import guestAreaImage from '../assets/images/guest-area-lobby.png'
 
 const roomTypes = [
-  { name: 'Junior Suite', image: juniorSuiteImage },
-  { name: 'Suite', detail: 'Standard / Executive Suite', image: standardSuiteImage },
-  { name: 'Penthouse Suite', image: penthouseSuiteImage },
-  { name: 'Presidential Suite', image: premiumSuiteImage },
+  { name: 'Junior Suite', slug: 'junior-suite', image: juniorSuiteImage },
+  { name: 'Suite', slug: 'suite', detail: 'Standard / Executive Suite', image: standardSuiteImage },
+  { name: 'Penthouse Suite', slug: 'penthouse-suite', image: penthouseSuiteImage },
+  { name: 'Presidential Suite', slug: 'presidential-suite', image: premiumSuiteImage },
 ]
 
 const foodBarCards = [
@@ -78,6 +79,7 @@ export function HomePage() {
             title="Hotel reception"
             variant="lobby"
             src={heroImage}
+            mobileSrc={mobileHeroImage}
             alt="An elegant hotel lounge with deep brown sofas, a dining table, warm wood finishes and low evening lighting."
             priority
             showCaption={false}
@@ -133,7 +135,7 @@ export function HomePage() {
                   />
                 ))}
               </div>
-              <figcaption><span>Illustrative concepts · Not hotel photographs</span><span>0{activeRoom + 1} / 04</span></figcaption>
+              <figcaption className="visually-hidden"><span>Illustrative room concepts, not hotel photographs</span><span>0{activeRoom + 1} / 04</span></figcaption>
             </figure>
 
             <ol className="home-room-list">
@@ -148,7 +150,7 @@ export function HomePage() {
                   onFocus={() => setActiveRoom(index)}
                 >
                   <span className="home-room-list__number">0{index + 1}</span>
-                  <Link to="/rooms" aria-label={`Explore ${room.name}${room.detail ? `, ${room.detail}` : ''}`}>
+                  <Link to={`/rooms#${room.slug}`} aria-label={`Explore ${room.name}${room.detail ? `, ${room.detail}` : ''}`}>
                     <span className="home-room-list__name">{room.name}</span>
                     {room.detail && <span className="home-room-list__detail">{room.detail}</span>}
                     <span className="home-room-list__action">Explore category <span aria-hidden="true">↗</span></span>
@@ -171,7 +173,6 @@ export function HomePage() {
           </div>
           <figure className="facility-visual facility-visual--guest" data-home-reveal="image">
             <img className="facility-visual__image" src={guestAreaImage} alt="Illustrative hotel lobby with reception desk, lounge seating and warm lighting." loading="lazy" decoding="async" />
-            <figcaption className="facility-visual__status">Illustrative guest-area concept</figcaption>
           </figure>
         </ContentContainer>
       </section>
@@ -184,7 +185,6 @@ export function HomePage() {
                 <FoodBarCard key={card.alt} image={card.image} alt={card.alt} revealIndex={index} featured={index === 1} />
               ))}
             </div>
-            <p className="food-gallery__disclosure">Illustrative concepts · Not photographs of Oba’s Rest Hotel</p>
           </div>
           <div className="home-facility-story__copy">
             <p className="home-facility-story__eyebrow" data-home-reveal="eyebrow">04 <span>—</span> Food & bar</p>
@@ -203,10 +203,11 @@ export function HomePage() {
           </div>
           <figure className="facility-visual facility-visual--pool" data-home-reveal="image">
             <img className="facility-visual__image" src={swimmingPoolImage} alt="Illustrative concept of an outdoor swimming pool with palm trees, poolside loungers, and hotel buildings." loading="lazy" decoding="async" />
-            <span className="facility-visual__status">Illustrative concept · Not a photograph of Oba’s Rest Hotel</span>
           </figure>
         </ContentContainer>
       </section>
+
+      <p className="home-experience-disclosure">Guest-area, food-and-bar, and pool imagery and descriptions are design concepts pending management confirmation. Images are not verified hotel photographs.</p>
 
       <section className="home-essentials" aria-labelledby="home-essentials-title">
         <ContentContainer className="home-essentials__layout">

@@ -59,9 +59,9 @@ export function SiteHeader() {
               {label}
             </NavLink>
           ))}
-          <EnquiryLink className="primary-nav__cta" onClick={() => setMenuOpen(false)}>Reservation</EnquiryLink>
+          <EnquiryLink className="primary-nav__cta" onClick={() => setMenuOpen(false)}>Request a booking</EnquiryLink>
         </nav>
-        <EnquiryLink className="site-header__cta">Reservation</EnquiryLink>
+        <EnquiryLink className="site-header__cta">Request a booking</EnquiryLink>
       </div>
     </header>
   )
