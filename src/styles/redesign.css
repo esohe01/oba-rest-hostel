@@ -284,6 +284,11 @@ h2 { font-size: clamp(2.7rem, 5.1vw, 5.2rem); letter-spacing: -.035em; line-heig
 
 /* Phone layouts keep the hero legible and give the room story enough space. */
 @media (max-width: 760px) {
+  .homepage .home-facility-story--guest .home-facility-story__layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.5rem;
+  }
+
   .homepage .home-hero {
     min-height: 600px;
     min-height: min(600px, 100svh);
