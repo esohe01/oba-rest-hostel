@@ -21,18 +21,16 @@ export type RoomCategory = {
 
 const galleryImage = (src: string, category: string, number: number): RoomGalleryImage => ({
   src,
-  alt: `Illustrative placeholder image ${number} for the ${category}. Replace with an approved room photograph.`,
+  alt: `${category} room interior, view ${number}.`,
   label: `View ${number}`,
 })
 
-// The rates below are the supplied proposed figures, pending hotel management approval.
-// Replace the sample wording and gallery images here when approved room details are available.
 export const roomCategories: RoomCategory[] = [
   {
     slug: 'junior-suite',
     name: 'Junior Suite',
     teaser: 'A welcoming setting for a restful stay.',
-    description: 'A comfortable room concept for guests seeking a calm place to settle in.',
+    description: 'Settle into a welcoming room for a comfortable stay in Benin City.',
     bedSize: 'King bed',
     priceRange: '₦30,000 – ₦50,000 per night',
     gallery: [
@@ -44,8 +42,8 @@ export const roomCategories: RoomCategory[] = [
   {
     slug: 'executive-suite',
     name: 'Executive Suite',
-    teaser: 'An inviting room concept with a composed, considered feel.',
-    description: 'An illustrative room description, ready to be replaced with approved category details.',
+    teaser: 'An inviting setting for a comfortable stay.',
+    description: 'Enjoy a comfortable setting in the Executive Suite at Oba’s Rest Hotel.',
     bedSize: 'King bed',
     priceRange: '₦85,000 – ₦110,000 per night',
     gallery: [
@@ -57,8 +55,8 @@ export const roomCategories: RoomCategory[] = [
   {
     slug: 'presidential-suite',
     name: 'Presidential Suite',
-    teaser: 'A refined room concept for an unhurried hotel stay.',
-    description: 'A sample description for the Presidential Suite. Replace with confirmed room information.',
+    teaser: 'A refined setting for an unhurried stay.',
+    description: 'The Presidential Suite offers a refined setting for your time in Benin City.',
     bedSize: 'King bed',
     priceRange: '₦180,000 – ₦230,000 per night',
     gallery: [
@@ -70,8 +68,8 @@ export const roomCategories: RoomCategory[] = [
   {
     slug: 'penthouse',
     name: 'Penthouse',
-    teaser: 'A quiet room concept with a warm, contemporary mood.',
-    description: 'A sample description for the Penthouse. Replace with confirmed room information.',
+    teaser: 'A quiet setting with a warm, contemporary feel.',
+    description: 'The Penthouse offers a calm place to settle in during your stay.',
     bedSize: 'King bed',
     priceRange: '₦130,000 – ₦170,000 per night',
     gallery: [

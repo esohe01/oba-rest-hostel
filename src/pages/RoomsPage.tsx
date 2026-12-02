@@ -24,7 +24,7 @@ export function RoomsPage() {
           <div className="room-category-section__intro">
             <p className="eyebrow">Room categories</p>
             <h2 id="room-category-title">Find your place to settle in.</h2>
-            <p>Room images and details are replaceable design placeholders. Final room information and rates require hotel approval.</p>
+            <p>Choose from four room categories, with rates shown per night. Reception confirms availability and every booking.</p>
           </div>
           <div className="room-category-grid">
             {roomCategories.map((room, index) => (
@@ -40,9 +40,6 @@ export function RoomsPage() {
             ))}
           </div>
         </ContentContainer>
-      </section>
-      <section className="page-disclaimer">
-        <ContentContainer><p>All room images and descriptions on this page are placeholders for design review. Reception checks availability and confirms every booking.</p></ContentContainer>
       </section>
     </>
   )
@@ -62,7 +59,7 @@ function RoomCategoryDetail({ category }: { category: (typeof roomCategories)[nu
             <div className="room-gallery">
               <figure className="room-gallery__main">
                 <img src={activeImage.src} alt={activeImage.alt} loading="lazy" decoding="async" />
-                <figcaption>{activeImage.label} · Illustrative placeholder</figcaption>
+                <figcaption>{activeImage.label}</figcaption>
               </figure>
               <div className="room-gallery__thumbs" role="group" aria-label={`${category.name} image gallery`}>
                 {category.gallery.map((image, index) => (
@@ -78,7 +75,6 @@ function RoomCategoryDetail({ category }: { category: (typeof roomCategories)[nu
                   </button>
                 ))}
               </div>
-              <p className="room-gallery__note">Gallery images are illustrative placeholders. Replace with approved photographs for this room category.</p>
             </div>
             <div className="room-detail__copy">
               <p className="eyebrow">Room category</p>
@@ -86,7 +82,7 @@ function RoomCategoryDetail({ category }: { category: (typeof roomCategories)[nu
               <p className="room-detail__description">{category.description}</p>
               <dl className="room-detail__facts">
                 <div><dt>Bed size</dt><dd>{category.bedSize}</dd></div>
-                <div><dt>Proposed price range</dt><dd>{category.priceRange}</dd></div>
+                <div><dt>Price per night</dt><dd>{category.priceRange}</dd></div>
               </dl>
               <a className="enquiry-link enquiry-link--primary room-detail__book" href={getRoomBookingUrl(category.name)} target="_blank" rel="noreferrer">
                 Book a Room <span aria-hidden="true">↗</span>
