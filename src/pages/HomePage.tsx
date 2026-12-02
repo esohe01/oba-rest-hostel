@@ -87,9 +87,7 @@ export function HomePage() {
         </div>
         <ContentContainer className="home-hero__grid">
           <div className="home-hero__copy">
-            <p className="home-hero__location">Airport Road <span aria-hidden="true">·</span> Benin City</p>
             <h1 id="home-title"><span>OBA’S REST HOTEL</span></h1>
-            <p className="home-hero__description">A calm, welcoming stay in Benin City.</p>
             <div className="home-hero__actions">
               <a className="home-hero__explore" href="#home-rooms">Explore rooms <span aria-hidden="true">↓</span></a>
             </div>
