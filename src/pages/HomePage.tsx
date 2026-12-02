@@ -7,6 +7,7 @@ import { FoodBarCard } from '../components/FoodBarCard'
 import { IllustrativeImageSlot } from '../components/IllustrativeImageSlot'
 import heroImage from '../assets/images/homepage-hero.png'
 import mobileHeroImage from '../assets/images/homepage-hero-mobile.jpg'
+import receptionHeroImage from '../assets/images/hero.jpg'
 import juniorSuiteImage from '../assets/images/junior-suite.jpg'
 import standardSuiteImage from '../assets/images/standard-executive-suite.jpg'
 import premiumSuiteImage from '../assets/images/penthouse-presidential-suite.jpg'
@@ -84,6 +85,9 @@ export function HomePage() {
             priority
             showCaption={false}
           />
+          <picture className="home-hero__secondary-scene" aria-hidden="true">
+            <img src={receptionHeroImage} alt="" loading="eager" decoding="async" fetchPriority="low" width="900" height="600" />
+          </picture>
         </div>
         <ContentContainer className="home-hero__grid">
           <div className="home-hero__copy">

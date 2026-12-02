@@ -194,7 +194,7 @@ h2 { font-size: clamp(2.7rem, 5.1vw, 5.2rem); letter-spacing: -.035em; line-heig
   font-family: var(--home-sans);
 }
 .homepage h1, .homepage h2, .homepage h3 { color: var(--color-deep-olive); font-family: var(--home-display); }
-.homepage .home-hero { background: #444b39; }
+.homepage .home-hero { background: #171916; }
 .homepage .home-hero__visual .illustration-slot__image { filter: saturate(.72) brightness(.76); }
 .illustration-slot__picture { position: absolute; inset: 0; display: block; }
 .homepage .home-hero__visual::after { background: linear-gradient(180deg, rgb(31 36 27 / 48%), rgb(31 36 27 / 21%) 42%, rgb(31 36 27 / 60%)); }
