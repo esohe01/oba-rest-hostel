@@ -427,61 +427,38 @@
   .homepage .facility-visual .facility-visual__image { transition: none; transform: none; }
 }
 
-/* A single, coordinated entrance for the homepage hero. */
-@keyframes home-hero-image-open {
+/* Animate only the existing hero photo and its foreground content. */
+@keyframes home-hero-photo-reveal {
   from { clip-path: inset(0 100% 0 0); }
   to { clip-path: inset(0); }
 }
 
-@keyframes home-hero-image-settle {
-  from { transform: scale(1.09); }
-  to { transform: scale(1.025); }
-}
-
 @keyframes home-hero-sign-settle {
-  from { opacity: 0; transform: translateY(-.85rem); }
+  from { opacity: 0; transform: translateY(-.25rem); }
   to { opacity: 1; transform: translateY(0); }
 }
 
-@keyframes home-hero-copy-rise {
-  from { opacity: 0; transform: translateY(1rem); }
+@keyframes home-hero-content-rise {
+  from { opacity: 0; transform: translateY(8px); }
   to { opacity: 1; transform: translateY(0); }
-}
-
-.homepage .home-hero__visual {
-  animation: home-hero-image-open 1.2s cubic-bezier(.72, 0, .24, 1) .12s both;
 }
 
 .homepage .home-hero__visual .illustration-slot__image {
-  animation: home-hero-image-settle 1.7s cubic-bezier(.2, .7, .2, 1) both;
-}
-
-.homepage .home-hero__location {
-  animation: home-hero-copy-rise .5s cubic-bezier(.2, .7, .2, 1) .78s both;
+  animation: home-hero-photo-reveal 800ms cubic-bezier(.22, 1, .36, 1) both;
 }
 
 .homepage .home-hero__copy h1 {
-  animation: home-hero-sign-settle .68s cubic-bezier(.2, .7, .2, 1) .94s both;
+  animation: home-hero-sign-settle 500ms ease-out 100ms both;
 }
 
-.homepage .home-hero__description {
-  animation: home-hero-copy-rise .55s cubic-bezier(.2, .7, .2, 1) 1.2s both;
-}
-
-.homepage .home-hero__actions {
-  animation: home-hero-copy-rise .55s cubic-bezier(.2, .7, .2, 1) 1.36s both;
-}
-
+.homepage .home-hero__actions,
 .homepage .home-hero__scroll {
-  animation: home-hero-copy-rise .5s cubic-bezier(.2, .7, .2, 1) 1.42s both;
+  animation: home-hero-content-rise 450ms ease-out 300ms both;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .homepage .home-hero__visual,
   .homepage .home-hero__visual .illustration-slot__image,
-  .homepage .home-hero__location,
   .homepage .home-hero__copy h1,
-  .homepage .home-hero__description,
   .homepage .home-hero__actions,
   .homepage .home-hero__scroll {
     animation: none !important;
@@ -490,7 +467,6 @@
   }
 
   .homepage .home-hero__copy h1,
-  .homepage .home-hero__description,
   .homepage .home-hero__actions,
   .homepage .home-hero__scroll {
     transform: none;
