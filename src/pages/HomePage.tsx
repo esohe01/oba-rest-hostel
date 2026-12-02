@@ -17,10 +17,10 @@ import foodBarCounterImage from '../assets/images/food-bar-counter.jpg'
 import foodBarLoungeImage from '../assets/images/food-bar-lounge.jpg'
 import guestAreaImage from '../assets/images/guest-area-lobby.png'
 
-const roomTypes = [
+const roomTypes: Array<{ name: string; slug: string; detail?: string; image: string }> = [
   { name: 'Junior Suite', slug: 'junior-suite', image: juniorSuiteImage },
-  { name: 'Suite', slug: 'suite', detail: 'Standard / Executive Suite', image: standardSuiteImage },
-  { name: 'Penthouse Suite', slug: 'penthouse-suite', image: penthouseSuiteImage },
+  { name: 'Executive Suite', slug: 'executive-suite', image: standardSuiteImage },
+  { name: 'Penthouse', slug: 'penthouse', image: penthouseSuiteImage },
   { name: 'Presidential Suite', slug: 'presidential-suite', image: premiumSuiteImage },
 ]
 

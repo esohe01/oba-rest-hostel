@@ -12,6 +12,7 @@ export default function App() {
       <Route element={<SiteLayout />}>
         <Route index element={<HomePage />} />
         <Route path="/rooms" element={<RoomsPage />} />
+        <Route path="/rooms/:category" element={<RoomsPage />} />
         <Route path="/amenities" element={<AmenitiesPage />} />
         <Route path="/contact" element={<LocationPage />} />
         <Route path="*" element={<NotFoundPage />} />

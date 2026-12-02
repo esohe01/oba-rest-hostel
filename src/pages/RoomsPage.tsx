@@ -1,53 +1,113 @@
+import { useState } from 'react'
+import { Link, useParams } from 'react-router'
 import { ContentContainer } from '../components/ContentContainer'
-import { EnquiryLink } from '../components/EnquiryLink'
-import { IllustrativeImageSlot } from '../components/IllustrativeImageSlot'
 import { PageIntro } from '../components/PageIntro'
-import { SectionHeading } from '../components/SectionHeading'
-import juniorSuiteImage from '../assets/images/junior-suite.jpg'
-import standardSuiteImage from '../assets/images/standard-executive-suite.jpg'
-import premiumSuiteImage from '../assets/images/penthouse-presidential-suite.jpg'
-import penthouseSuiteImage from '../assets/images/penthouse-suite.jpg'
-
-const roomTypes: Array<{ id: string; name: string; detail?: string; sampleRate: string; sampleSpec: string; variant: 'junior' | 'suite' | 'premium'; image: string; alt: string; objectPosition?: string; presentation?: string }> = [
-  { id: 'junior-suite', name: 'Junior Suite', sampleRate: '₦30,000–₦50,000 per night', sampleSpec: 'Proposed: 1 king-size bed · Up to 2 guests', variant: 'junior', image: juniorSuiteImage, alt: 'Illustrative hotel room with a bed, upholstered headboard, bedside lamps and wood trim.' },
-  { id: 'suite', name: 'Suite', detail: 'Standard / Executive Suite', sampleRate: 'Standard: ₦55,000–₦80,000 · Executive: ₦85,000–₦110,000 per night', sampleSpec: 'Proposed for each: 1 king-size bed · Up to 2 guests', variant: 'suite', image: standardSuiteImage, alt: 'Illustrative suite with a bed, lounge chair, side table, curtains and warm bedside lighting.' },
-  { id: 'penthouse-suite', name: 'Penthouse Suite', sampleRate: '₦130,000–₦170,000 per night', sampleSpec: 'Proposed: 1 king-size bed · Up to 2 guests', variant: 'premium', image: penthouseSuiteImage, alt: 'Illustrative penthouse suite bedroom with city-facing windows, warm lighting and neutral finishes.', presentation: 'room-card--penthouse' },
-  { id: 'presidential-suite', name: 'Presidential Suite', sampleRate: '₦180,000–₦230,000 per night', sampleSpec: 'Proposed: 1 king-size bed · Up to 2 guests', variant: 'premium', image: premiumSuiteImage, alt: 'Illustrative premium suite with a bed, sitting area, textured walls and soft ceiling lighting.', objectPosition: '24% center', presentation: 'room-card--presidential' },
-]
+import { roomCategories, getRoomBookingUrl } from '../data/rooms'
 
 export function RoomsPage() {
+  const { category: categorySlug } = useParams()
+  const category = roomCategories.find((room) => room.slug === categorySlug)
+
+  if (categorySlug && !category) {
+    return <RoomsNotFound />
+  }
+
+  if (category) {
+    return <RoomCategoryDetail key={category.slug} category={category} />
+  }
+
   return (
     <>
-      <PageIntro eyebrow="Stay" title="Rooms & Suites" description="Explore four room categories at Oba’s Rest Hotel, from the Junior Suite to the Presidential Suite." />
-      <section className="rooms-editorial section-space">
+      <PageIntro eyebrow="Stay" title="Rooms & Suites" description="Explore four room categories at Oba’s Rest Hotel and choose the one that suits your plans." />
+      <section className="room-category-section section-space" aria-labelledby="room-category-title">
         <ContentContainer>
-          <SectionHeading eyebrow="Room categories" title="A room category for your stay" description="These room images are illustrative concepts, not photographs of Oba’s Rest Hotel." />
-          <aside className="sample-content-note" aria-label="Sample room information notice"><strong>Sample content for design review</strong><span>Room rates and specifications below are proposals only and require management approval. Reception must verify rates and availability before any booking is confirmed.</span></aside>
-          <div className="rooms-editorial__list">
-            {roomTypes.map((room, index) => (
-              <article id={room.id} className={`room-card rooms-editorial__row ${index % 2 ? 'rooms-editorial__row--reverse' : ''} ${room.presentation ?? ''}`} key={room.name}>
-                <IllustrativeImageSlot title={room.name} variant={room.variant} src={room.image} alt={room.alt} objectPosition={room.objectPosition} compact showCaption={false} />
-                <div className="room-card__body">
-                  <span className="room-card__number">0{index + 1}</span>
-                  <h3>{room.name}</h3>
-                  {room.detail && <p className="room-card__variant">{room.detail}</p>}
-                  <p className="room-card__sample-rate">{room.sampleRate}</p>
-                  <p className="room-card__sample-spec">{room.sampleSpec}</p>
-                </div>
-              </article>
+          <div className="room-category-section__intro">
+            <p className="eyebrow">Room categories</p>
+            <h2 id="room-category-title">Find your place to settle in.</h2>
+            <p>Room images and details are replaceable design placeholders. Final room information and rates require hotel approval.</p>
+          </div>
+          <div className="room-category-grid">
+            {roomCategories.map((room, index) => (
+              <Link className="room-category-card" to={`/rooms/${room.slug}`} key={room.slug}>
+                <img src={room.gallery[0].src} alt={room.gallery[0].alt} loading="lazy" decoding="async" />
+                <span className="room-category-card__number">0{index + 1}</span>
+                <span className="room-category-card__copy">
+                  <span className="room-category-card__name">{room.name}</span>
+                  <span className="room-category-card__teaser">{room.teaser}</span>
+                </span>
+                <span className="room-category-card__arrow" aria-hidden="true">↗</span>
+              </Link>
             ))}
           </div>
         </ContentContainer>
       </section>
-      <section className="rate-band">
-        <ContentContainer className="rate-band__inner">
-          <div><p className="eyebrow">Proposed overall range</p><h2>₦30,000–₦230,000</h2><p>Sample pricing only. Management approval and reception verification are required before sharing rates with guests.</p></div>
-          <EnquiryLink>Request a booking</EnquiryLink>
-        </ContentContainer>
-      </section>
       <section className="page-disclaimer">
-        <ContentContainer><p>Room numbers have not been assigned to categories on this page. A request is not a confirmed booking; reception checks availability and confirms every booking.</p></ContentContainer>
+        <ContentContainer><p>All room images and descriptions on this page are placeholders for design review. Reception checks availability and confirms every booking.</p></ContentContainer>
       </section>
     </>
+  )
+}
+
+function RoomCategoryDetail({ category }: { category: (typeof roomCategories)[number] }) {
+  const [activeImageIndex, setActiveImageIndex] = useState(0)
+  const activeImage = category.gallery[activeImageIndex]
+
+  return (
+    <>
+      <PageIntro eyebrow="Rooms & Suites" title={category.name} description={category.teaser} />
+      <section className="room-detail section-space" aria-labelledby="room-detail-title">
+        <ContentContainer>
+          <Link className="room-detail__back" to="/rooms">← <span>All rooms & suites</span></Link>
+          <div className="room-detail__layout">
+            <div className="room-gallery">
+              <figure className="room-gallery__main">
+                <img src={activeImage.src} alt={activeImage.alt} loading="lazy" decoding="async" />
+                <figcaption>{activeImage.label} · Illustrative placeholder</figcaption>
+              </figure>
+              <div className="room-gallery__thumbs" role="group" aria-label={`${category.name} image gallery`}>
+                {category.gallery.map((image, index) => (
+                  <button
+                    className={`room-gallery__thumb${activeImageIndex === index ? ' is-active' : ''}`}
+                    type="button"
+                    key={`${category.slug}-${image.label}`}
+                    onClick={() => setActiveImageIndex(index)}
+                    aria-label={`Show ${category.name} image ${index + 1}`}
+                    aria-pressed={activeImageIndex === index}
+                  >
+                    <img src={image.src} alt="" loading="lazy" decoding="async" />
+                  </button>
+                ))}
+              </div>
+              <p className="room-gallery__note">Gallery images are illustrative placeholders. Replace with approved photographs for this room category.</p>
+            </div>
+            <div className="room-detail__copy">
+              <p className="eyebrow">Room category</p>
+              <h2 id="room-detail-title">{category.name}</h2>
+              <p className="room-detail__description">{category.description}</p>
+              <dl className="room-detail__facts">
+                <div><dt>Bed size</dt><dd>{category.bedSize}</dd></div>
+                <div><dt>Proposed price range</dt><dd>{category.priceRange}</dd></div>
+              </dl>
+              <a className="enquiry-link enquiry-link--primary room-detail__book" href={getRoomBookingUrl(category.name)} target="_blank" rel="noreferrer">
+                Book a Room <span aria-hidden="true">↗</span>
+              </a>
+              <p className="room-detail__booking-note">This opens WhatsApp with an enquiry for the {category.name}. Reception checks availability and confirms every booking. No message is sent until you choose to send it.</p>
+            </div>
+          </div>
+        </ContentContainer>
+      </section>
+    </>
+  )
+}
+
+function RoomsNotFound() {
+  return (
+    <section className="room-not-found section-space">
+      <ContentContainer>
+        <p className="eyebrow">Room category</p>
+        <h1>We couldn’t find that room.</h1>
+        <Link className="enquiry-link enquiry-link--quiet" to="/rooms">Back to rooms & suites <span aria-hidden="true">↗</span></Link>
+      </ContentContainer>
+    </section>
   )
 }
