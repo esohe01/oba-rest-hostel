@@ -101,7 +101,7 @@ export function HomePage() {
       <section id="home-welcome" className="home-welcome">
         <ContentContainer className="home-welcome__layout">
           <p className="home-welcome__index" data-home-reveal="eyebrow">01 <span>—</span> A warm welcome</p>
-          <h2 data-home-reveal="headline">A calm place to settle into Benin City.</h2>
+          <h2 data-home-reveal="headline"><span>A calm place to</span><span>settle into Benin City.</span></h2>
           <div className="home-welcome__copy" data-home-reveal="copy">
             <p>At Oba’s Rest Hotel, a warm welcome and a calm atmosphere set the tone for your time in Benin City.</p>
             <Link className="home-welcome__link" to="/amenities">What to know before you arrive <span aria-hidden="true">↗</span></Link>
