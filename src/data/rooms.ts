@@ -1,7 +1,12 @@
-import juniorSuiteImage from '../assets/images/junior-suite.jpg'
-import executiveSuiteImage from '../assets/images/standard-executive-suite.jpg'
-import presidentialSuiteImage from '../assets/images/penthouse-presidential-suite.jpg'
-import penthouseImage from '../assets/images/penthouse-suite.jpg'
+import juniorSuiteViewOne from '../assets/images/junior-suite-view-1.png'
+import juniorSuiteViewTwo from '../assets/images/junior-suite-view-2.png'
+import executiveSuiteViewOne from '../assets/images/executive-suite-view-1.png'
+import executiveSuiteViewTwo from '../assets/images/executive-suite-view-2.png'
+import penthouseViewOne from '../assets/images/penthouse-view-1.png'
+import penthouseViewTwo from '../assets/images/penthouse-view-2.png'
+import presidentialSuiteViewOne from '../assets/images/presidential-suite-view-1.png'
+import presidentialSuiteViewTwo from '../assets/images/presidential-suite-view-2.png'
+import presidentialSuiteViewThree from '../assets/images/presidential-suite-view-3.png'
 
 export type RoomGalleryImage = {
   src: string
@@ -36,9 +41,8 @@ export const roomCategories: RoomCategory[] = [
     bedSize: 'King bed',
     priceRange: '₦30,000 – ₦50,000 per night',
     gallery: [
-      galleryImage(juniorSuiteImage, 'Junior Suite', 1),
-      galleryImage(executiveSuiteImage, 'Junior Suite', 2),
-      galleryImage(penthouseImage, 'Junior Suite', 3),
+      galleryImage(juniorSuiteViewOne, 'Junior Suite', 1),
+      galleryImage(juniorSuiteViewTwo, 'Junior Suite', 2),
     ],
   },
   {
@@ -50,9 +54,8 @@ export const roomCategories: RoomCategory[] = [
     bedSize: 'King bed',
     priceRange: '₦85,000 – ₦110,000 per night',
     gallery: [
-      galleryImage(executiveSuiteImage, 'Executive Suite', 1),
-      galleryImage(juniorSuiteImage, 'Executive Suite', 2),
-      galleryImage(presidentialSuiteImage, 'Executive Suite', 3),
+      galleryImage(executiveSuiteViewOne, 'Executive Suite', 1),
+      galleryImage(executiveSuiteViewTwo, 'Executive Suite', 2),
     ],
   },
   {
@@ -64,9 +67,9 @@ export const roomCategories: RoomCategory[] = [
     bedSize: 'King bed',
     priceRange: '₦180,000 – ₦230,000 per night',
     gallery: [
-      galleryImage(presidentialSuiteImage, 'Presidential Suite', 1),
-      galleryImage(penthouseImage, 'Presidential Suite', 2),
-      galleryImage(executiveSuiteImage, 'Presidential Suite', 3),
+      galleryImage(presidentialSuiteViewOne, 'Presidential Suite', 1),
+      galleryImage(presidentialSuiteViewTwo, 'Presidential Suite', 2),
+      galleryImage(presidentialSuiteViewThree, 'Presidential Suite', 3),
     ],
   },
   {
@@ -78,9 +81,8 @@ export const roomCategories: RoomCategory[] = [
     bedSize: 'King bed',
     priceRange: '₦130,000 – ₦170,000 per night',
     gallery: [
-      galleryImage(penthouseImage, 'Penthouse', 1),
-      galleryImage(presidentialSuiteImage, 'Penthouse', 2),
-      galleryImage(juniorSuiteImage, 'Penthouse', 3),
+      galleryImage(penthouseViewOne, 'Penthouse', 1),
+      galleryImage(penthouseViewTwo, 'Penthouse', 2),
     ],
   },
 ]

@@ -100,22 +100,20 @@ h2 { font-size: clamp(2.7rem, 5.1vw, 5.2rem); letter-spacing: -.035em; line-heig
 .rooms-page-hero__copy { width: min(calc(100% - 3rem), var(--content-width)); margin: 0 auto; padding-block: clamp(7rem, 15vh, 11rem) clamp(3.5rem, 7vw, 6rem); color: var(--color-ivory); opacity: var(--rooms-hero-copy-opacity, 1); transform: var(--rooms-hero-copy-transform, none); }
 .rooms-page-hero__copy h1 { max-width: 13ch; margin: 0; color: inherit; font-family: var(--font-display); font-size: clamp(3.8rem, 9vw, 7.5rem); font-weight: 400; letter-spacing: -.035em; line-height: .92; }
 .rooms-page-hero__copy p { max-width: 34rem; margin: 1rem 0 0; color: rgb(243 240 231 / 92%); font-size: clamp(.95rem, 2vw, 1.1rem); line-height: 1.65; }
-.room-category-section { position: relative; z-index: 1; flex: 0 0 auto; margin-top: -28px; border-radius: 28px 28px 0 0; background: var(--color-stone); padding-block: clamp(3.5rem, 7vw, 6rem); box-shadow: 0 -18px 36px rgb(24 28 20 / 16%); }
-.room-category-section__label { margin: 0 0 clamp(1.25rem, 3vw, 2rem); color: var(--color-olive); font-size: .72rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; }
-.room-category-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(1rem, 2.5vw, 2rem); }
-.room-category-card { position: relative; display: block; min-height: clamp(20rem, 34vw, 29rem); overflow: hidden; isolation: isolate; background: var(--color-deep-olive); color: var(--color-ivory); text-decoration: none; opacity: var(--rooms-card-opacity, 1); transform: translate3d(0, var(--rooms-card-offset, 0), 0); }
-.room-category-card--presidential-suite, .room-category-card--penthouse { min-height: clamp(22rem, 38vw, 32rem); }
-.room-category-card::after { position: absolute; z-index: -1; inset: 24% 0 0; background: linear-gradient(180deg, transparent 0%, rgb(24 28 20 / 34%) 38%, rgb(24 28 20 / 90%) 100%); content: ''; transition: background-color 300ms ease; }
-.room-category-card > img { position: absolute; z-index: -2; inset: 0; width: 100%; height: 100%; object-fit: cover; transform: translate3d(0, var(--rooms-card-image-y, 0%), 0) scale(var(--rooms-card-image-scale, 1)); }
-.room-category-card__copy { position: absolute; right: 3.5rem; bottom: 1.5rem; left: 1.5rem; display: grid; gap: .35rem; }
-.room-category-card__name { font-family: var(--font-display); font-size: clamp(2rem, 4vw, 3.5rem); line-height: .98; }
-.room-category-card__teaser { max-width: 30rem; overflow: hidden; color: rgb(243 240 231 / 92%); font-size: .83rem; line-height: 1.55; text-overflow: ellipsis; white-space: nowrap; }
-.room-category-card__arrow { position: absolute; right: 1rem; bottom: 1.5rem; display: grid; width: 2.75rem; height: 2.75rem; place-items: center; border: 1px solid rgb(243 240 231 / 55%); border-radius: 50%; }
-.room-category-card:hover > img { filter: brightness(1.05); }
-.room-category-card:hover::after { background-color: rgb(24 28 20 / 12%); }
-.room-category-card:focus-visible, .room-gallery__thumb:focus-visible, .room-detail__back:focus-visible { outline: 3px solid var(--color-sage); outline-offset: 4px; }
-.room-category-card.scroll-reveal { transition-duration: 560ms, 620ms; }
-.room-category-card__name, .room-category-card__teaser, .room-category-card__arrow { text-shadow: 0 2px 16px rgb(0 0 0 / 42%); }
+.room-suite-nav { position: relative; z-index: 5; background: var(--color-stone); }
+.room-suite-nav__inner { display: flex; align-items: center; justify-content: center; gap: .65rem; padding-block: .9rem; }
+.room-suite-nav__chip { display: inline-flex; min-height: 44px; align-items: center; justify-content: center; border: 1px solid rgb(52 59 43 / 26%); border-radius: 999px; padding: .5rem 1rem; color: var(--color-deep-olive); font-size: .75rem; font-weight: 600; text-decoration: none; white-space: nowrap; transition: background-color 220ms ease, color 220ms ease, border-color 220ms ease; }
+.room-suite-nav__chip:hover, .room-suite-nav__chip:focus-visible { border-color: var(--color-deep-olive); background: var(--color-deep-olive); color: var(--color-ivory); }
+.room-suite-nav__chip:focus-visible, .room-gallery__thumb:focus-visible { outline: 3px solid var(--color-sage); outline-offset: 3px; }
+.room-suite-list { background: var(--color-ivory); }
+.room-suite { position: relative; scroll-margin-top: 6rem; background: var(--color-ivory); padding-block: clamp(4rem, 8vw, 7rem); opacity: var(--rooms-suite-progress, 1); transform: translate3d(0, var(--rooms-suite-offset, 0px), 0); }
+.room-suite + .room-suite { border-top: 1px solid rgb(52 42 34 / 18%); }
+.room-suite--executive-suite, .room-suite--penthouse { background: var(--color-stone); }
+.room-suite__gallery { min-width: 0; }
+.room-suite--reverse .room-suite__gallery { order: 2; }
+.room-suite--reverse .room-suite__copy { order: 1; }
+.room-suite__gallery .room-gallery__main img { transform: translate3d(0, var(--rooms-suite-image-y, 0%), 0) scale(var(--rooms-suite-image-scale, 1)); }
+.room-gallery__thumb:focus-visible { outline-offset: 3px; }
 
 @supports (animation-timeline: view(block)) {
   .rooms-page-hero__image {
@@ -128,15 +126,15 @@ h2 { font-size: clamp(2.7rem, 5.1vw, 5.2rem); letter-spacing: -.035em; line-heig
     animation-timeline: view(block);
     animation-range: exit 0% exit 68%;
   }
-  .room-category-card {
-    animation: rooms-card-scroll linear both;
+  .room-suite {
+    animation: rooms-suite-scroll linear both;
     animation-timeline: view(block);
     animation-range: entry 0% exit 100%;
   }
-  .room-category-card:nth-child(2) { animation-delay: 70ms; }
-  .room-category-card:nth-child(3) { animation-delay: 140ms; }
-  .room-category-card:nth-child(4) { animation-delay: 210ms; }
-  .room-category-card > img {
+  .room-suite:nth-child(2) { animation-delay: 70ms; }
+  .room-suite:nth-child(3) { animation-delay: 140ms; }
+  .room-suite:nth-child(4) { animation-delay: 210ms; }
+  .room-suite__gallery .room-gallery__main img {
     animation: rooms-card-image-scroll linear both;
     animation-timeline: view(block);
     animation-range: entry 0% exit 100%;
@@ -150,7 +148,7 @@ h2 { font-size: clamp(2.7rem, 5.1vw, 5.2rem); letter-spacing: -.035em; line-heig
   from { opacity: 1; transform: translate3d(0, 0, 0); }
   to { opacity: 0; transform: translate3d(0, -2rem, 0); }
 }
-@keyframes rooms-card-scroll {
+@keyframes rooms-suite-scroll {
   0% { opacity: 0; transform: translate3d(0, 40px, 0); }
   18%, 82% { opacity: 1; transform: translate3d(0, 0, 0); }
   100% { opacity: 0; transform: translate3d(0, -40px, 0); }
@@ -168,8 +166,8 @@ h2 { font-size: clamp(2.7rem, 5.1vw, 5.2rem); letter-spacing: -.035em; line-heig
   opacity: var(--rooms-hero-copy-opacity, 1);
   transform: var(--rooms-hero-copy-transform, none);
 }
-.rooms-page-listing--js-scroll .room-category-card { opacity: var(--rooms-card-progress, 0); }
-.rooms-page-listing--js-scroll .room-category-card > img { transform: translate3d(0, var(--rooms-card-image-y, 0%), 0) scale(var(--rooms-card-image-scale, 1)); }
+.rooms-page-listing--js-scroll .room-suite { opacity: var(--rooms-suite-progress, 0); transform: translate3d(0, var(--rooms-suite-offset, 40px), 0); }
+.rooms-page-listing--js-scroll .room-suite__gallery .room-gallery__main img { transform: translate3d(0, var(--rooms-suite-image-y, 0%), 0) scale(var(--rooms-suite-image-scale, 1)); }
 .room-detail__copy > :nth-child(1) { transition-delay: 0ms; }
 .room-detail__copy > :nth-child(2) { transition-delay: 70ms; }
 .room-detail__copy > :nth-child(3) { transition-delay: 140ms; }
@@ -691,24 +689,26 @@ h2 { font-size: clamp(2.7rem, 5.1vw, 5.2rem); letter-spacing: -.035em; line-heig
 }
 @media (max-width: 760px) {
   .content-container, .site-header__inner, .site-footer__inner { width: min(calc(100% - 2rem), var(--content-width)); }
-  .site-main:has(.room-category-section), .site-main:has(.room-detail) { width: 100%; max-width: 100%; overflow-x: clip; }
+  .site-main:has(.rooms-page-listing) { width: 100%; max-width: 100%; overflow-x: clip; }
   .site-header__inner { min-height: 4.5rem; }
   .site-header--home { position: fixed; }
   .page-intro { width: min(calc(100% - 2rem), 850px); padding-block: 6.5rem 3.5rem; }
   .page-intro h1 { font-size: clamp(3rem, 13vw, 4.6rem); }
-  .room-category-grid { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+  .room-suite-nav { position: sticky; top: 0; }
+  .room-suite-nav__inner { justify-content: flex-start; gap: .5rem; overflow-x: auto; padding-block: .65rem; scroll-snap-type: x proximity; scrollbar-width: none; }
+  .room-suite-nav__inner::-webkit-scrollbar { display: none; }
+  .room-suite-nav__chip { flex: 0 0 auto; padding-inline: .9rem; scroll-snap-align: start; }
   .rooms-page-hero { min-height: 70svh; min-height: clamp(25rem, 70svh, 39rem); }
   .rooms-page-hero__image { object-position: 54% center; }
   .rooms-page-hero__copy { width: min(calc(100% - 2rem), var(--content-width)); padding-block: 6.5rem 3rem; }
   .rooms-page-hero__copy h1 { font-size: clamp(3.25rem, 14vw, 5.3rem); }
-  .room-category-card { min-height: clamp(20rem, 78vw, 27rem); }
-  .room-category-card--presidential-suite, .room-category-card--penthouse { min-height: clamp(22rem, 86vw, 30rem); }
-  .room-category-card__copy { right: 3.25rem; bottom: 1.25rem; left: 1rem; }
-  .room-category-card__name { font-size: clamp(2.15rem, 10vw, 3rem); }
+  .room-suite { scroll-margin-top: 4.5rem; padding-block: 3.5rem; }
+  .room-suite--reverse .room-suite__gallery, .room-suite--reverse .room-suite__copy { order: initial; }
   .room-detail__layout { grid-template-columns: minmax(0, 1fr); gap: 2rem; }
   .room-gallery__main { aspect-ratio: .95; }
   .room-detail__copy h2 { font-size: clamp(2.7rem, 11vw, 4rem); }
   .room-detail__facts > div { grid-template-columns: minmax(6.5rem, .55fr) minmax(0, 1fr); }
+  .room-detail__book { width: 100%; }
   .rooms-editorial__row, .rooms-editorial__row--reverse { grid-template-columns: minmax(0, 1fr); gap: 1.25rem; }
   .rooms-editorial__row--reverse .illustration-slot, .rooms-editorial__row--reverse .room-card__body { order: initial; }
   .rooms-editorial__row .illustration-slot { aspect-ratio: 1.18; }
@@ -723,7 +723,7 @@ h2 { font-size: clamp(2.7rem, 5.1vw, 5.2rem); letter-spacing: -.035em; line-heig
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .rooms-page-hero__image, .rooms-page-hero__copy, .room-category-card, .room-category-card > img { animation: none !important; opacity: 1 !important; transform: none !important; transition: none !important; }
+  .rooms-page-hero__image, .rooms-page-hero__copy, .room-suite, .room-suite__gallery .room-gallery__main img { animation: none !important; opacity: 1 !important; transform: none !important; transition: none !important; }
   ::view-transition-group(room-image-junior-suite),
   ::view-transition-group(room-image-executive-suite),
   ::view-transition-group(room-image-presidential-suite),
