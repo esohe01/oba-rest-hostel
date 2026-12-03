@@ -286,16 +286,14 @@
 
 /* A direct close: location and contact without a fabricated map or promise. */
 .homepage .home-contact { background: var(--home-cream); padding-block: var(--home-section-space); }
-.homepage .home-contact__layout { display: grid; grid-template-columns: .8fr 1.2fr; gap: clamp(3rem, 9vw, 10rem); }
-.homepage .home-contact__location { border-top: 1px solid rgb(24 42 58 / 22%); padding-top: 1rem; }
-.homepage .home-contact__location address { margin-top: 1rem; color: var(--home-ink); font-family: var(--home-display); font-size: clamp(2rem, 3.2vw, 3.4rem); font-style: normal; line-height: 1.04; }
-.homepage .home-contact__location > a { display: inline-flex; gap: .5rem; margin-top: 1.4rem; color: var(--home-ink); font-size: .82rem; font-weight: 600; text-underline-offset: .3rem; }
+.homepage .home-contact__layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(3rem, 9vw, 10rem); }
 .homepage .home-contact__invitation { max-width: 44rem; }
 .homepage .home-contact__invitation h2 { max-width: 11ch; margin: 0; font-size: clamp(3.5rem, 6.4vw, 6.5rem); letter-spacing: -.04em; line-height: .91; }
 .homepage .home-contact__invitation > p { max-width: 35rem; margin: 1.4rem 0 0; color: var(--home-muted); font-size: .98rem; line-height: 1.8; }
 .homepage .home-contact__actions { display: flex; flex-wrap: wrap; align-items: center; gap: .8rem 1.5rem; margin-top: 1.8rem; }
 .homepage .home-contact__actions > a:not(.enquiry-link) { color: var(--home-ink); font-size: .82rem; font-weight: 600; text-underline-offset: .25rem; }
 .homepage .home-contact__actions > a:not(.enquiry-link) span { color: #70552b; }
+.homepage .home-contact__map { margin-top: clamp(3rem, 7vw, 6rem); }
 
 /* Motion is limited to content entering view and the room-image crossfade. */
 .homepage .scroll-reveal { opacity: 0; transform: translateY(1.4rem); transition: opacity 650ms var(--home-motion), transform 650ms var(--home-motion); transition-delay: var(--home-reveal-delay, 0ms); }
@@ -359,7 +357,6 @@
   .homepage .home-essential h3 { font-size: 1.6rem; }
 
   .homepage .home-contact__layout { grid-template-columns: 1fr; gap: 3.25rem; }
-  .homepage .home-contact__location address { margin-top: 1rem; font-size: clamp(2.25rem, 8vw, 3rem); }
   .homepage .home-contact__invitation h2 { font-size: clamp(3.5rem, 12vw, 5.25rem); }
   .homepage .home-contact__actions { gap: .8rem 1.15rem; }
 }

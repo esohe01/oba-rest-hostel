@@ -295,45 +295,46 @@ h2 { font-size: clamp(2.7rem, 5.1vw, 5.2rem); letter-spacing: -.035em; line-heig
 .contact-card__label { color: var(--color-olive); }
 .contact-card__item p, .contact-card__phone { color: var(--color-deep-olive); }
 .contact-map { margin-top: clamp(2.5rem, 6vw, 4rem); }
-.contact-map__illustration { overflow: hidden; border-radius: 24px; background: var(--color-stone); }
-.contact-map__art { display: block; width: 100%; height: auto; aspect-ratio: 1200 / 440; }
-.contact-map__chip { opacity: 1; }
-.contact-map__chip text { fill: var(--color-deep-olive); font: 500 17px 'Montserrat', sans-serif; letter-spacing: .02em; }
-.contact-map__route { stroke-dashoffset: 0; }
-.contact-map__pin-drop, .contact-map__pin-float { transform-box: fill-box; transform-origin: center; }
-.contact-map__details { display: grid; grid-template-columns: 1fr 1fr auto; align-items: center; gap: 1.25rem 2rem; padding: clamp(1.5rem, 4vw, 2.5rem) 0; color: var(--color-ivory); }
-.contact-map__detail { display: grid; gap: .5rem; }
-.contact-map__detail address { color: var(--color-ivory); font-style: normal; line-height: 1.65; }
-.contact-map__detail > a { width: fit-content; min-height: 44px; display: inline-flex; align-items: center; color: var(--color-ivory); text-underline-offset: .25em; }
-.contact-map__link { display: inline-flex; width: fit-content; min-height: 48px; margin: 0; border-color: var(--color-ivory); color: var(--color-ivory); }
-.contact-map__link:hover { border-color: var(--color-ivory); background: var(--color-ivory); color: var(--color-deep-olive); }
-.contact-map__toggle { border-top: 1px solid rgb(243 240 231 / 28%); padding-top: 1rem; color: var(--color-ivory); }
-.contact-map__toggle summary { width: fit-content; min-height: 44px; display: flex; align-items: center; cursor: pointer; font-size: .9rem; }
-.contact-map__toggle summary:focus-visible { outline: 2px solid var(--color-ivory); outline-offset: 4px; }
-.contact-map__frame { display: block; width: 100%; height: 320px; margin-top: .75rem; border: 0; border-radius: 18px; }
-.contact-map__illustration.is-visible .contact-map__route { animation: contact-route-flow 20s linear infinite; }
-.contact-map__illustration.is-visible .contact-map__pin-drop { animation: contact-pin-drop 650ms cubic-bezier(.2,.8,.25,1.12) both; }
-.contact-map__illustration.is-visible .contact-map__pin-float { animation: contact-pin-float 4s ease-in-out 650ms infinite; }
-.contact-map__illustration.is-visible .contact-map__chip { animation: contact-chip-in 450ms ease-out 900ms both; }
-@keyframes contact-route-flow { to { stroke-dashoffset: -190; } }
-@keyframes contact-pin-drop { from { opacity: 0; transform: translateY(-18px) scale(.92); } to { opacity: 1; transform: translateY(0) scale(1); } }
-@keyframes contact-pin-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
-@keyframes contact-chip-in { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: translateY(0); } }
+.location-map-card { overflow: hidden; border: 1px solid rgb(52 42 34 / 10%); border-radius: 24px; background: var(--color-ivory); box-shadow: 0 20px 54px rgb(20 25 17 / 18%); color: var(--color-deep-olive); }
+.location-map-card__artwork { position: relative; display: grid; height: clamp(260px, 38vw, 380px); place-items: center; overflow: hidden; background: var(--color-stone); }
+.location-map-card__svg { display: block; width: 100%; height: 100%; }
+.location-map-card__chip { position: absolute; top: 1.25rem; left: 1.25rem; display: inline-flex; min-height: 44px; align-items: center; gap: .6rem; border: 1px solid rgb(52 59 43 / 10%); border-radius: 999px; background: var(--color-ivory); padding: .55rem .9rem; color: var(--color-deep-olive); font-size: .8rem; font-weight: 500; box-shadow: 0 4px 14px rgb(52 42 34 / 8%); }
+.location-map-card__chip span { width: .5rem; height: .5rem; flex: 0 0 auto; border-radius: 50%; background: var(--color-olive); }
+.location-map-card__route { stroke-dashoffset: 0; }
+.location-map-card__pin-drop, .location-map-card__pin-float { transform-box: fill-box; transform-origin: center; }
+.location-map-card__details { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(9rem, .7fr) auto; align-items: center; gap: 1rem 2rem; padding: clamp(1.4rem, 3vw, 2.25rem); }
+.location-map-card__identity h2 { margin: 0; color: var(--color-deep-olive); font-size: clamp(1.7rem, 3vw, 2.35rem); line-height: 1.1; }
+.location-map-card__identity address { margin-top: .65rem; color: var(--color-muted); font-size: .92rem; font-style: normal; line-height: 1.65; }
+.location-map-card__phone { display: inline-flex; min-height: 44px; align-items: center; color: var(--color-deep-olive); font-size: .94rem; font-weight: 600; text-underline-offset: .2em; }
+.location-map-card__directions { display: inline-flex; min-height: 48px; align-items: center; justify-content: center; gap: .65rem; border: 1px solid var(--color-deep-olive); border-radius: 999px; background: var(--color-deep-olive); padding: .7rem 1rem; color: var(--color-ivory); font-size: .8rem; font-weight: 600; text-decoration: none; transition: background 180ms ease, color 180ms ease; }
+.location-map-card__directions:hover { background: transparent; color: var(--color-deep-olive); }
+.location-map-card__directions:focus-visible, .location-map-card__phone:focus-visible, .location-map-card__toggle summary:focus-visible { outline: 2px solid var(--color-olive); outline-offset: 3px; }
+.location-map-card__toggle { border-top: 1px solid rgb(52 42 34 / 12%); margin-inline: clamp(1.4rem, 3vw, 2.25rem); padding-block: .5rem 1rem; color: var(--color-deep-olive); }
+.location-map-card__toggle summary { width: fit-content; min-height: 44px; display: flex; align-items: center; cursor: pointer; font-size: .85rem; font-weight: 600; }
+.location-map-card__frame { display: block; width: 100%; height: 320px; margin-top: .75rem; border: 0; border-radius: 16px; }
+.location-map-card.is-visible .location-map-card__route { animation: location-map-route-flow 20s linear infinite; }
+.location-map-card.is-visible .location-map-card__pin-drop { animation: location-map-pin-drop 650ms cubic-bezier(.2,.8,.25,1.12) both; }
+.location-map-card.is-visible .location-map-card__pin-float { animation: location-map-pin-float 4s ease-in-out 650ms infinite; }
+.location-map-card.is-visible .location-map-card__chip { animation: location-map-chip-in 450ms ease-out 900ms both; }
+@keyframes location-map-route-flow { to { stroke-dashoffset: -190; } }
+@keyframes location-map-pin-drop { from { opacity: 0; transform: translateY(-18px) scale(.92); } to { opacity: 1; transform: translateY(0) scale(1); } }
+@keyframes location-map-pin-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
+@keyframes location-map-chip-in { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: translateY(0); } }
 .contact-followup { background: var(--color-stone); }
 
 @media (max-width: 640px) {
-  .contact-map__illustration { border-radius: 18px; }
-  .contact-map__art { height: 240px; aspect-ratio: auto; }
-  .contact-map__chip text { font-size: 17px; }
-  .contact-map__details { grid-template-columns: minmax(0, 1fr); gap: 1.25rem; }
-  .contact-map__frame { height: 320px; border-radius: 14px; }
+  .location-map-card { border-radius: 20px; }
+  .location-map-card__artwork { height: 220px; }
+  .location-map-card__details { grid-template-columns: minmax(0, 1fr); gap: .6rem; }
+  .location-map-card__directions { width: 100%; }
+  .location-map-card__frame { height: 320px; border-radius: 14px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .contact-map__illustration.is-visible .contact-map__route,
-  .contact-map__illustration.is-visible .contact-map__pin-drop,
-  .contact-map__illustration.is-visible .contact-map__pin-float,
-  .contact-map__illustration.is-visible .contact-map__chip { animation: none !important; opacity: 1; transform: none; }
+  .location-map-card__route,
+  .location-map-card__pin-drop,
+  .location-map-card__pin-float,
+  .location-map-card__chip { animation: none !important; opacity: 1; transform: none; }
 }
 
 /* Footer becomes a grounded final band rather than a default dark block. */
@@ -385,7 +386,7 @@ h2 { font-size: clamp(2.7rem, 5.1vw, 5.2rem); letter-spacing: -.035em; line-heig
 .homepage .home-welcome h2 span { display: block; white-space: nowrap; }
 .homepage .home-welcome h2, .homepage .home-rooms__heading h2, .homepage .home-contact__invitation h2 { color: var(--color-deep-olive); }
 .homepage .home-welcome__copy p, .homepage .home-rooms__heading > p, .homepage .home-contact__invitation > p { color: var(--color-muted); }
-.homepage .home-welcome__link, .homepage .home-rooms__all-link, .homepage .home-contact__location > a, .homepage .home-contact__actions > a:not(.enquiry-link) { color: var(--color-deep-olive); }
+.homepage .home-welcome__link, .homepage .home-rooms__all-link, .homepage .home-contact__actions > a:not(.enquiry-link) { color: var(--color-deep-olive); }
 .homepage .home-rooms { background: var(--color-stone); }
 .homepage .home-rooms__visual figcaption, .homepage .home-room-list { border-color: rgb(52 42 34 / 25%); }
 .homepage .home-room-list__item { border-color: rgb(52 42 34 / 24%); }
@@ -444,7 +445,6 @@ h2 { font-size: clamp(2.7rem, 5.1vw, 5.2rem); letter-spacing: -.035em; line-heig
 .homepage .home-essentials__intro h2 { color: var(--color-ivory); }
 .homepage .home-essentials__intro > a { color: #e0e2d6; }
 .homepage .home-contact { background: var(--color-stone); }
-.homepage .home-contact__location { border-color: rgb(52 42 34 / 24%); }
 .homepage .home-contact__actions > a:not(.enquiry-link) span { color: var(--color-olive); }
 
 @media (max-width: 760px) {

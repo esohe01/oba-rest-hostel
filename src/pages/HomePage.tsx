@@ -5,6 +5,7 @@ import { CountUpNumber } from '../components/CountUpNumber'
 import { EnquiryLink } from '../components/EnquiryLink'
 import { FoodBarCard } from '../components/FoodBarCard'
 import { IllustrativeImageSlot } from '../components/IllustrativeImageSlot'
+import { LocationMapCard } from '../components/LocationMapCard'
 import heroImage from '../assets/images/homepage-hero.png'
 import mobileHeroImage from '../assets/images/homepage-hero-mobile.jpg'
 import juniorSuiteImage from '../assets/images/junior-suite.jpg'
@@ -221,10 +222,6 @@ export function HomePage() {
 
       <section className="home-contact" aria-labelledby="home-contact-title">
         <ContentContainer className="home-contact__layout">
-          <div className="home-contact__location">
-            <address data-home-reveal="headline">Airport Road<br />Benin City, Edo State<br />Nigeria</address>
-            <Link data-home-reveal="copy" to="/contact">Location & contact details <span aria-hidden="true">↗</span></Link>
-          </div>
           <div className="home-contact__invitation">
             <h2 id="home-contact-title" data-home-reveal="headline">Speak with reception.</h2>
             <p data-home-reveal="copy">Ask about room categories, rates, availability or arrangements for your visit. Reception checks availability and confirms every booking.</p>
@@ -234,6 +231,9 @@ export function HomePage() {
               <a href="https://wa.me/2348163186622" aria-label="Open WhatsApp chat with reception">WhatsApp <span aria-hidden="true">↗</span></a>
             </div>
           </div>
+        </ContentContainer>
+        <ContentContainer className="home-contact__map">
+          <LocationMapCard />
         </ContentContainer>
       </section>
     </div>
