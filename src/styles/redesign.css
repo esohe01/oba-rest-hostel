@@ -58,6 +58,12 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline-color: va
 .page-intro { width: min(calc(100% - 3rem), 850px); padding-block: clamp(5.5rem, 11vw, 9rem) clamp(3.5rem, 7vw, 5rem); }
 .page-intro h1 { max-width: 15ch; color: var(--color-deep-olive); font-size: clamp(3.2rem, 7vw, 6rem); letter-spacing: -.035em; line-height: .96; }
 .page-intro__description { max-width: 40rem; margin-top: 1.25rem; color: var(--color-muted); font-size: .98rem; line-height: 1.85; }
+.page-banner--image { position: relative; display: flex; min-height: clamp(30rem, 54vw, 44rem); align-items: flex-end; overflow: hidden; isolation: isolate; background: var(--color-deep-olive); padding-block: 0; color: var(--color-ivory); }
+.page-banner--image::after { position: absolute; z-index: 0; inset: 0; background: linear-gradient(180deg, rgb(20 24 17 / 8%) 8%, rgb(20 24 17 / 20%) 48%, rgb(20 24 17 / 74%) 100%); content: ''; pointer-events: none; }
+.page-banner--image .page-banner__image { position: absolute; z-index: -1; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 24%; }
+.page-banner--image .content-container { position: relative; z-index: 1; width: min(calc(100% - 3rem), var(--content-width)); max-width: var(--content-width); margin-inline: auto; padding-block: clamp(5rem, 10vw, 8rem) clamp(2.5rem, 6vw, 4rem); }
+.page-banner--image .eyebrow, .page-banner--image h1, .page-banner--image .page-banner__description { color: var(--color-ivory); }
+.page-banner--image h1 { max-width: 14ch; }
 .eyebrow { color: var(--color-olive); font-family: 'Manrope', 'DM Sans', Arial, sans-serif; font-size: .68rem; font-weight: 600; letter-spacing: .12em; }
 h2, h3 { color: var(--color-deep-olive); }
 h2 { font-size: clamp(2.7rem, 5.1vw, 5.2rem); letter-spacing: -.035em; line-height: .98; }
@@ -295,8 +301,8 @@ h2 { font-size: clamp(2.7rem, 5.1vw, 5.2rem); letter-spacing: -.035em; line-heig
 .contact-card__label { color: var(--color-olive); }
 .contact-card__item p, .contact-card__phone { color: var(--color-deep-olive); }
 .contact-map { margin-top: clamp(2.5rem, 6vw, 4rem); }
-.location-map-card { overflow: hidden; border: 1px solid rgb(52 42 34 / 10%); border-radius: 24px; background: var(--color-ivory); box-shadow: 0 20px 54px rgb(20 25 17 / 18%); color: var(--color-deep-olive); }
-.location-map-card__artwork { position: relative; display: grid; height: clamp(260px, 38vw, 380px); place-items: center; overflow: hidden; background: var(--color-stone); }
+.location-map-card { width: min(100%, 920px); overflow: hidden; border: 1px solid rgb(52 42 34 / 10%); border-radius: 24px; background: var(--color-ivory); box-shadow: 0 20px 54px rgb(20 25 17 / 18%); color: var(--color-deep-olive); }
+.location-map-card__artwork { position: relative; display: block; aspect-ratio: 1200 / 360; overflow: hidden; background: var(--color-stone); }
 .location-map-card__svg { display: block; width: 100%; height: 100%; }
 .location-map-card__chip { position: absolute; top: 1.25rem; left: 1.25rem; display: inline-flex; min-height: 44px; align-items: center; gap: .6rem; border: 1px solid rgb(52 59 43 / 10%); border-radius: 999px; background: var(--color-ivory); padding: .55rem .9rem; color: var(--color-deep-olive); font-size: .8rem; font-weight: 500; box-shadow: 0 4px 14px rgb(52 42 34 / 8%); }
 .location-map-card__chip span { width: .5rem; height: .5rem; flex: 0 0 auto; border-radius: 50%; background: var(--color-olive); }
@@ -324,7 +330,6 @@ h2 { font-size: clamp(2.7rem, 5.1vw, 5.2rem); letter-spacing: -.035em; line-heig
 
 @media (max-width: 640px) {
   .location-map-card { border-radius: 20px; }
-  .location-map-card__artwork { height: 220px; }
   .location-map-card__details { grid-template-columns: minmax(0, 1fr); gap: .6rem; }
   .location-map-card__directions { width: 100%; }
   .location-map-card__frame { height: 320px; border-radius: 14px; }
@@ -691,6 +696,9 @@ h2 { font-size: clamp(2.7rem, 5.1vw, 5.2rem); letter-spacing: -.035em; line-heig
   .site-header--home { position: fixed; }
   .page-intro { width: min(calc(100% - 2rem), 850px); padding-block: 6.5rem 3.5rem; }
   .page-intro h1 { font-size: clamp(3rem, 13vw, 4.6rem); }
+  .page-banner--image { min-height: 58svh; max-height: 520px; }
+  .page-banner--image .page-banner__image { object-position: 53% 28%; }
+  .page-banner--image .content-container { width: min(calc(100% - 2rem), var(--content-width)); padding-block: 4rem 2.25rem; }
   .room-suite-nav { position: sticky; top: 4.5rem; }
   .room-suite-nav__inner { justify-content: flex-start; gap: .5rem; overflow-x: auto; padding-block: .65rem; scroll-snap-type: x proximity; scrollbar-width: none; }
   .room-suite-nav__inner::-webkit-scrollbar { display: none; }

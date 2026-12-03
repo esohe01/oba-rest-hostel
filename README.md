@@ -1,1 +1,1 @@
-# oba-rest-hostel
+# Oba’s Rest Hotel

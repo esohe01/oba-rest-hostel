@@ -3,6 +3,7 @@ import { ContentContainer } from '../components/ContentContainer'
 import { LocationMapCard } from '../components/LocationMapCard'
 import { PageIntro } from '../components/PageIntro'
 import { SectionHeading } from '../components/SectionHeading'
+import contactBannerImage from '../assets/images/contact-location-banner.jpg'
 
 export function LocationPage() {
   return (
@@ -11,6 +12,8 @@ export function LocationPage() {
         eyebrow="Find us"
         title="Location & Contact"
         description="Contact reception for booking enquiries and directions to Oba’s Rest Hotel."
+        image={contactBannerImage}
+        imageAlt="A hotel guest speaking with reception from a guest room."
       />
       <section className="contact-section section-space" id="enquiry">
         <ContentContainer className="contact-grid">
