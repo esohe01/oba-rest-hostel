@@ -2,6 +2,7 @@ import { Link } from 'react-router'
 import { ContentContainer } from '../components/ContentContainer'
 import { PageIntro } from '../components/PageIntro'
 import { SectionHeading } from '../components/SectionHeading'
+import { site } from '../content/site'
 
 export function LocationPage() {
   return (
@@ -35,6 +36,24 @@ export function LocationPage() {
             </a>
             <p className="contact-card__hint">WhatsApp will open with reception. No message is sent until you choose to send one.</p>
           </div>
+        </ContentContainer>
+        <ContentContainer className="contact-map">
+          <p className="contact-map__caption">Located along Airport Road, Benin City.</p>
+          <iframe
+            className="contact-map__frame"
+            src={site.maps.embedUrl}
+            title="Map showing the Airport Road area in Benin City"
+            loading="lazy"
+            referrerPolicy="no-referrer-when-downgrade"
+          />
+          <a
+            className="enquiry-link enquiry-link--quiet contact-map__link"
+            href={site.maps.directionsUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            View on Google Maps <span aria-hidden="true">↗</span>
+          </a>
         </ContentContainer>
       </section>
       <section className="contact-followup">

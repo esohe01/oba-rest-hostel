@@ -165,6 +165,11 @@ h2 { font-size: clamp(2.7rem, 5.1vw, 5.2rem); letter-spacing: -.035em; line-heig
 .contact-card__item { border-color: rgb(52 42 34 / 18%); }
 .contact-card__label { color: var(--color-olive); }
 .contact-card__item p, .contact-card__phone { color: var(--color-deep-olive); }
+.contact-map { margin-top: clamp(2.5rem, 6vw, 4rem); }
+.contact-map__caption { margin: 0 0 1rem; color: var(--color-ivory); font-size: .95rem; line-height: 1.6; }
+.contact-map__frame { display: block; width: 100%; height: 320px; border: 0; border-radius: 18px; }
+.contact-map__link { display: inline-flex; width: fit-content; margin-top: 1rem; border-color: var(--color-ivory); color: var(--color-ivory); }
+.contact-map__link:hover { border-color: var(--color-ivory); background: var(--color-ivory); color: var(--color-deep-olive); }
 .contact-followup { background: var(--color-stone); }
 
 /* Footer becomes a grounded final band rather than a default dark block. */
