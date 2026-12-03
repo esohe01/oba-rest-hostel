@@ -380,12 +380,11 @@ h2 { font-size: clamp(2.7rem, 5.1vw, 5.2rem); letter-spacing: -.035em; line-heig
 .homepage .home-hero__assurance { margin-top: 1rem; color: rgb(255 254 250 / 82%); font-size: .73rem; }
 .site-header--home .primary-nav__link::after { background: #e3e3d7; }
 .homepage .home-welcome { background: var(--color-ivory); }
-.homepage .home-welcome__layout { grid-template-columns: .25fr 1.8fr .9fr; gap: clamp(1.5rem, 4vw, 3.5rem); border-color: rgb(52 42 34 / 24%); }
+.homepage .home-welcome__layout { grid-template-columns: 1.8fr .9fr; gap: clamp(1.5rem, 4vw, 3.5rem); border-color: rgb(52 42 34 / 24%); }
 .homepage .home-welcome h2 { max-width: none; font-size: clamp(2.7rem, 5.1vw, 3.8rem); font-weight: 500; line-height: 1.04; text-align: left; }
 .homepage .home-welcome h2 span { display: block; white-space: nowrap; }
-.homepage .home-welcome__index, .homepage .home-rooms__eyebrow, .homepage .home-essentials__eyebrow, .homepage .home-contact__eyebrow { color: var(--color-olive); }
 .homepage .home-welcome h2, .homepage .home-rooms__heading h2, .homepage .home-contact__invitation h2 { color: var(--color-deep-olive); }
-.homepage .home-welcome__copy p, .homepage .home-rooms__heading > p, .homepage .home-contact__invitation > p:not(.home-contact__eyebrow) { color: var(--color-muted); }
+.homepage .home-welcome__copy p, .homepage .home-rooms__heading > p, .homepage .home-contact__invitation > p { color: var(--color-muted); }
 .homepage .home-welcome__link, .homepage .home-rooms__all-link, .homepage .home-contact__location > a, .homepage .home-contact__actions > a:not(.enquiry-link) { color: var(--color-deep-olive); }
 .homepage .home-rooms { background: var(--color-stone); }
 .homepage .home-rooms__visual figcaption, .homepage .home-room-list { border-color: rgb(52 42 34 / 25%); }
@@ -402,9 +401,6 @@ h2 { font-size: clamp(2.7rem, 5.1vw, 5.2rem); letter-spacing: -.035em; line-heig
 .homepage .home-facility-story__layout--reverse { grid-template-columns: minmax(18rem, .9fr) minmax(0, 1.1fr); }
 .homepage .home-facility-story__layout--reverse .facility-visual { order: 1; }
 .homepage .home-facility-story__layout--reverse .home-facility-story__copy { order: 2; }
-.homepage .home-facility-story__eyebrow { margin: 0 0 1.2rem; color: var(--color-olive); font-size: .68rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; }
-.homepage .home-facility-story__eyebrow span { padding-inline: .25rem; color: var(--color-sage); }
-.homepage .home-facility-story--guest .home-facility-story__eyebrow { color: #d9dccd; }
 .homepage .home-facility-story__copy h2 { max-width: 11ch; font-size: clamp(3rem, 5.5vw, 5.5rem); line-height: .92; }
 .homepage .home-facility-story--guest .home-facility-story__copy h2 { color: var(--color-ivory); }
 .homepage .home-facility-story__copy > p:last-child { max-width: 30rem; margin: 1.3rem 0 0; color: var(--color-muted); font-size: .94rem; line-height: 1.85; }
@@ -445,7 +441,6 @@ h2 { font-size: clamp(2.7rem, 5.1vw, 5.2rem); letter-spacing: -.035em; line-heig
 .homepage .home-pool__layout > .facility-visual--pool::after { z-index: 1; height: 32%; background: linear-gradient(0deg, rgb(37 43 31 / 70%), transparent); }
 .homepage .home-pool__layout > .facility-visual--pool .facility-visual__status { position: absolute; z-index: 3; right: 1rem; bottom: 1rem; width: max-content; max-width: calc(100% - 2.4rem); margin: 0; line-height: 1.5; }
 .homepage .home-essentials { background: var(--color-olive); }
-.homepage .home-essentials__eyebrow { color: #e0e2d6; }
 .homepage .home-essentials__intro h2 { color: var(--color-ivory); }
 .homepage .home-essentials__intro > a { color: #e0e2d6; }
 .homepage .home-contact { background: var(--color-stone); }
@@ -454,7 +449,6 @@ h2 { font-size: clamp(2.7rem, 5.1vw, 5.2rem); letter-spacing: -.035em; line-heig
 
 @media (max-width: 760px) {
   .homepage .home-welcome__layout { grid-template-columns: minmax(0, 1fr); gap: 1.1rem; }
-  .homepage .home-welcome__index { grid-column: 1; margin: 0; }
   .homepage .home-welcome h2 { max-width: 100%; margin: 0; font-size: clamp(1.55rem, 8.8vw, 3.8rem); line-height: 1.08; }
   .homepage .home-welcome__copy { grid-column: 1; width: 100%; max-width: 34rem; margin: 0; }
   .homepage .home-welcome__link { margin-top: 1rem; }
@@ -623,7 +617,7 @@ h2 { font-size: clamp(2.7rem, 5.1vw, 5.2rem); letter-spacing: -.035em; line-heig
   .homepage .home-contact__invitation h2 { text-wrap: balance; }
   .homepage .home-facility-story__copy > p:last-child,
   .homepage .home-pool__copy > p:last-child,
-  .homepage .home-contact__invitation > p:not(.home-contact__eyebrow) { font-size: 1rem; line-height: 1.7; }
+  .homepage .home-contact__invitation > p { font-size: 1rem; line-height: 1.7; }
   .homepage .facility-visual__status { max-width: calc(100% - 2rem); font-size: .72rem; line-height: 1.45; }
 }
 

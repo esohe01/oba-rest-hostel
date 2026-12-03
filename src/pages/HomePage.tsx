@@ -100,7 +100,6 @@ export function HomePage() {
 
       <section id="home-welcome" className="home-welcome">
         <ContentContainer className="home-welcome__layout">
-          <p className="home-welcome__index" data-home-reveal="eyebrow">01 <span>—</span> A warm welcome</p>
           <h2 data-home-reveal="headline"><span>A calm place to</span><span>settle into Benin City.</span></h2>
           <div className="home-welcome__copy" data-home-reveal="copy">
             <p>At Oba’s Rest Hotel, a warm welcome and a calm atmosphere set the tone for your time in Benin City.</p>
@@ -113,7 +112,6 @@ export function HomePage() {
         <ContentContainer>
           <div className="home-rooms__heading">
             <div>
-              <p className="home-rooms__eyebrow" data-home-reveal="eyebrow">02 <span>—</span> Rooms & suites</p>
               <h2 id="home-rooms-title" data-home-reveal="headline">Find the room category for your stay.</h2>
             </div>
             <p data-home-reveal="copy">Explore four room categories, from Junior Suite to Presidential Suite. Reception can help you choose the right room and confirm the rate for your dates.</p>
@@ -165,7 +163,6 @@ export function HomePage() {
       <section id="home-guest-area" className="home-facility-story home-facility-story--guest" aria-labelledby="guest-area-title">
         <ContentContainer className="home-facility-story__layout">
           <div className="home-facility-story__copy">
-            <p className="home-facility-story__eyebrow" data-home-reveal="eyebrow">03 <span>—</span> Guest area</p>
             <h2 id="guest-area-title" data-home-reveal="headline">A place to gather, pause and feel at ease.</h2>
             <p data-home-reveal="copy">Settle into a warm, welcoming guest area, a comfortable place to gather, pause and enjoy a calm moment during your stay.</p>
           </div>
@@ -185,7 +182,6 @@ export function HomePage() {
             </div>
           </div>
           <div className="home-facility-story__copy">
-            <p className="home-facility-story__eyebrow" data-home-reveal="eyebrow">04 <span>—</span> Food & bar</p>
             <h2 id="food-title" data-home-reveal="headline">Food and bar at Oba’s Rest.</h2>
             <p data-home-reveal="copy">Enjoy delicious continental and intercontinental dishes prepared by our professional culinary team. At Oba’s Rest, every meal comes with a warm welcome fit for royalty.</p>
           </div>
@@ -195,7 +191,6 @@ export function HomePage() {
       <section id="home-pool" className="home-pool" aria-labelledby="pool-title">
         <ContentContainer className="home-pool__layout">
           <div className="home-pool__copy">
-            <p className="home-facility-story__eyebrow" data-home-reveal="eyebrow">05 <span>—</span> Swimming pool</p>
             <h2 id="pool-title" data-home-reveal="headline">A quieter moment by the water.</h2>
             <p data-home-reveal="copy">Take a refreshing pause in the swimming pool, a peaceful place to unwind and enjoy an unhurried moment during your stay.</p>
           </div>
@@ -208,7 +203,6 @@ export function HomePage() {
       <section className="home-essentials" aria-labelledby="home-essentials-title">
         <ContentContainer className="home-essentials__layout">
           <div className="home-essentials__intro">
-            <p className="home-essentials__eyebrow" data-home-reveal="eyebrow">06 <span>—</span> The essentials</p>
             <h2 id="home-essentials-title" data-home-reveal="headline">The essentials for a more settled stay.</h2>
             <Link data-home-reveal="copy" to="/amenities">See guest information <span aria-hidden="true">↗</span></Link>
           </div>
@@ -228,12 +222,10 @@ export function HomePage() {
       <section className="home-contact" aria-labelledby="home-contact-title">
         <ContentContainer className="home-contact__layout">
           <div className="home-contact__location">
-            <p className="home-contact__eyebrow" data-home-reveal="eyebrow">07 <span>—</span> Find us</p>
             <address data-home-reveal="headline">Airport Road<br />Benin City, Edo State<br />Nigeria</address>
             <Link data-home-reveal="copy" to="/contact">Location & contact details <span aria-hidden="true">↗</span></Link>
           </div>
           <div className="home-contact__invitation">
-            <p className="home-contact__eyebrow" data-home-reveal="eyebrow">Your stay starts with a conversation</p>
             <h2 id="home-contact-title" data-home-reveal="headline">Speak with reception.</h2>
             <p data-home-reveal="copy">Ask about room categories, rates, availability or arrangements for your visit. Reception checks availability and confirms every booking.</p>
             <div className="home-contact__actions" data-home-reveal="copy">
