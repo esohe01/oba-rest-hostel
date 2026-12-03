@@ -32,6 +32,9 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline-color: va
 
 /* Compact, calm shared navigation. */
 .site-header { z-index: 10; border-bottom-color: rgb(52 42 34 / 12%); background: var(--color-ivory); }
+.site-shell:has(.rooms-page-listing) > .site-header,
+.site-shell:has(.amenities-hero) > .site-header,
+.site-shell:has(.contact-section) > .site-header { position: sticky; top: 0; z-index: 20; }
 .site-header--home { position: fixed; inset: 0 0 auto; background: linear-gradient(180deg, rgb(28 32 24 / 58%), transparent); border-bottom-color: rgb(255 254 250 / 20%); transition: background 220ms ease, box-shadow 220ms ease; }
 .site-header--home.site-header--scrolled { background: var(--color-deep-olive); border-bottom-color: rgb(243 240 231 / 12%); box-shadow: 0 8px 24px rgb(0 0 0 / 12%); }
 .site-header__inner { min-height: 5rem; gap: clamp(1rem, 2vw, 2rem); }
@@ -694,7 +697,7 @@ h2 { font-size: clamp(2.7rem, 5.1vw, 5.2rem); letter-spacing: -.035em; line-heig
   .site-header--home { position: fixed; }
   .page-intro { width: min(calc(100% - 2rem), 850px); padding-block: 6.5rem 3.5rem; }
   .page-intro h1 { font-size: clamp(3rem, 13vw, 4.6rem); }
-  .room-suite-nav { position: sticky; top: 0; }
+  .room-suite-nav { position: sticky; top: 4.5rem; }
   .room-suite-nav__inner { justify-content: flex-start; gap: .5rem; overflow-x: auto; padding-block: .65rem; scroll-snap-type: x proximity; scrollbar-width: none; }
   .room-suite-nav__inner::-webkit-scrollbar { display: none; }
   .room-suite-nav__chip { flex: 0 0 auto; padding-inline: .9rem; scroll-snap-align: start; }
