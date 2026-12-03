@@ -210,6 +210,64 @@ h2 { font-size: clamp(2.7rem, 5.1vw, 5.2rem); letter-spacing: -.035em; line-heig
 .rate-band .enquiry-link:hover { background: var(--color-ivory); color: var(--color-deep-olive); }
 .page-disclaimer { background: var(--color-stone); }
 
+/* Amenities and guest information page. */
+.amenities-hero { position: relative; display: grid; min-height: clamp(27rem, 62vw, 43rem); overflow: hidden; isolation: isolate; align-items: end; background: var(--color-deep-olive); color: var(--color-ivory); }
+.amenities-hero__image, .amenities-hero__shade { position: absolute; z-index: -1; inset: 0; width: 100%; height: 100%; }
+.amenities-hero__image { z-index: -2; display: block; object-fit: cover; object-position: center 56%; }
+.amenities-hero__shade { background: linear-gradient(90deg, rgb(22 26 19 / 58%) 0%, rgb(22 26 19 / 24%) 72%), linear-gradient(0deg, rgb(22 26 19 / 65%) 0%, transparent 68%); }
+.amenities-hero__copy { width: min(calc(100% - 3rem), var(--content-width)); margin-inline: auto; padding-block: clamp(8rem, 15vw, 12rem) clamp(3rem, 7vw, 5.5rem); animation: amenities-hero-enter 620ms cubic-bezier(.22, 1, .36, 1) 80ms both; }
+.amenities-hero__copy .eyebrow { color: var(--color-ivory); }
+.amenities-hero__copy h1 { max-width: 14ch; color: var(--color-ivory); font-size: clamp(3rem, 7.2vw, 6.1rem); line-height: .98; }
+.amenities-hero__copy > p:last-child { max-width: 40rem; margin: 1.1rem 0 0; color: rgb(243 240 231 / 94%); font-size: clamp(.94rem, 1.5vw, 1.05rem); line-height: 1.75; }
+@keyframes amenities-hero-enter { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
+.amenities-essentials { background: var(--color-ivory); }
+.amenities-facility-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin-top: clamp(2rem, 4vw, 3.5rem); border: 0; }
+.amenities-facility-grid .amenities-facility-card { display: flex; min-height: 0; grid-column: auto; flex-direction: column; align-items: flex-start; border: 1px solid rgb(52 59 43 / 16%); border-radius: 12px; background: #f8f6f0; padding: clamp(1.25rem, 2.3vw, 2rem); box-shadow: 0 10px 28px rgb(52 59 43 / 6%); transition: opacity 620ms cubic-bezier(.22, 1, .36, 1), transform 620ms cubic-bezier(.22, 1, .36, 1), border-color 240ms ease, box-shadow 240ms ease; }
+.amenities-facility-card__icon { display: grid; width: 2.75rem; height: 2.75rem; margin-bottom: 1.6rem; place-items: center; color: var(--color-olive); }
+.amenities-facility-card__icon svg { display: block; width: 2rem; height: 2rem; }
+.amenities-facility-grid .amenities-facility-card h3 { max-width: 16ch; font-size: clamp(1.55rem, 2.4vw, 2.05rem); line-height: 1.08; }
+.amenities-facility-grid .amenities-facility-card p { max-width: 30rem; margin: .7rem 0 0; color: var(--color-muted); font-size: .9rem; line-height: 1.7; }
+.amenities-facility-grid .amenities-facility-card:hover, .amenities-facility-grid .amenities-facility-card:active { border-color: var(--color-olive); box-shadow: 0 16px 34px rgb(52 59 43 / 11%); transform: translateY(-3px); }
+.guest-info__grid { align-items: start; }
+.amenities-guest-details { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+.amenities-guest-details > .amenities-time-card { border: 1px solid rgb(52 59 43 / 13%); border-radius: 12px; background: var(--color-ivory); padding: clamp(1.2rem, 2vw, 1.75rem); }
+.amenities-time-card > p { margin: 0 0 .5rem; color: var(--color-olive); font-size: .72rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; }
+.amenities-time-card h3 { color: var(--color-deep-olive); font-size: clamp(1.65rem, 3vw, 2.5rem); line-height: 1.05; }
+.amenities-time-card > span { display: block; margin-top: .7rem; color: var(--color-muted); font-size: .75rem; line-height: 1.6; }
+.amenities-rules { grid-column: 1 / -1; overflow: hidden; border: 1px solid rgb(52 59 43 / 18%); border-radius: 12px; background: var(--color-ivory); }
+.amenities-rules summary { display: flex; min-height: 3.25rem; align-items: center; justify-content: space-between; gap: 1rem; padding: .8rem 1.2rem; color: var(--color-deep-olive); cursor: pointer; font-family: var(--font-display); font-size: 1.45rem; list-style: none; }
+.amenities-rules summary::-webkit-details-marker { display: none; }
+.amenities-rules summary::after { content: '+'; color: var(--color-olive); font-family: 'Manrope', sans-serif; font-size: 1.3rem; transition: transform 320ms ease; }
+.amenities-rules[open] summary::after { transform: rotate(45deg); }
+.amenities-rules__content { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 480ms cubic-bezier(.22, 1, .36, 1); }
+.amenities-rules[open] .amenities-rules__content { grid-template-rows: 1fr; }
+.amenities-rules__content p { min-height: 0; overflow: hidden; margin: 0; padding-inline: 1.2rem; color: var(--color-muted); font-size: .9rem; line-height: 1.8; }
+.amenities-rules[open] .amenities-rules__content p { padding-bottom: 1.2rem; }
+
+@media (max-width: 760px) {
+  .amenities-hero { min-height: 64svh; min-height: clamp(27rem, 64svh, 38rem); }
+  .amenities-hero__image { object-position: 58% center; }
+  .amenities-hero__copy { width: min(calc(100% - 2rem), var(--content-width)); padding-block: 7rem 2.5rem; }
+  .amenities-hero__copy h1 { max-width: 12ch; font-size: clamp(2.8rem, 11vw, 4.1rem); }
+  .amenities-facility-grid { grid-template-columns: minmax(0, 1fr); gap: .8rem; }
+  .amenities-facility-grid .amenities-facility-card { padding: 1.25rem; }
+  .amenities-facility-card__icon { margin-bottom: 1rem; }
+  .amenities-facility-grid .amenities-facility-card h3 { font-size: 1.75rem; }
+  .amenities-guest-details { gap: .7rem; }
+  .amenities-guest-details > .amenities-time-card { padding: 1rem .85rem; }
+  .amenities-time-card h3 { font-size: clamp(1.35rem, 6vw, 1.8rem); }
+  .amenities-time-card > span { font-size: .7rem; }
+}
+
+@media (min-width: 761px) and (max-width: 1020px) {
+  .amenities-facility-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .amenities-hero__copy { animation: none; opacity: 1; transform: none; }
+  .amenities-facility-card, .amenities-rules__content, .amenities-rules summary::after { transition: none !important; }
+}
+
 /* Facilities and guest guidance. */
 .facility-grid--editorial { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 0; margin-top: clamp(2.5rem, 5vw, 4rem); border-top: 1px solid rgb(52 42 34 / 24%); }
 .facility-grid--editorial .facility-card { grid-column: span 2; min-height: 18rem; border: 0; border-bottom: 1px solid rgb(52 42 34 / 24%); background: transparent; padding: 1.4rem clamp(1rem, 2.2vw, 2rem) 2rem 0; }
@@ -685,3 +743,19 @@ h2 { font-size: clamp(2.7rem, 5.1vw, 5.2rem); letter-spacing: -.035em; line-heig
 
 /* Keep the room image centered in the viewport as the category list scrolls. */
 .homepage .home-rooms__visual { top: calc(50svh - clamp(5.5rem, 23vw, 13rem)); translate: none; }
+
+/* Keep the Amenities cards independent from the older editorial facility grid rules. */
+.amenities-facility-grid .amenities-facility-card { display: flex; grid-template-columns: none; grid-template-areas: none; }
+@media (max-width: 560px) {
+  .amenities-facility-grid { grid-template-columns: minmax(0, 1fr); }
+  .amenities-facility-grid .amenities-facility-card,
+  .amenities-facility-grid .amenities-facility-card:nth-child(4),
+  .amenities-facility-grid .amenities-facility-card:nth-child(5) {
+    display: flex;
+    min-height: 0;
+    grid-column: auto;
+    grid-template-columns: none;
+    grid-template-areas: none;
+    padding: 1.25rem;
+  }
+}
