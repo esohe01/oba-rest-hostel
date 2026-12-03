@@ -28,7 +28,6 @@ export function SiteLayout() {
         '.site-main .page-banner__description',
         '.site-main .section-heading > *',
         '.site-main .room-category-section__intro > *',
-        '.site-main .room-category-card',
         '.site-main .room-detail__back',
         '.site-main .room-gallery__main',
         '.site-main .room-gallery__thumbs > *',
