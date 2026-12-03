@@ -3,7 +3,7 @@ import { Link, useParams } from 'react-router'
 import { ContentContainer } from '../components/ContentContainer'
 import { PageIntro } from '../components/PageIntro'
 import { roomCategories, getRoomBookingUrl } from '../data/rooms'
-import roomsBannerImage from '../assets/images/rooms-suite-banner.png'
+import roomsBannerImage from '../assets/images/rooms-suite-banner-optimized.jpg'
 
 export function RoomsPage() {
   const { category: categorySlug } = useParams()
@@ -24,6 +24,8 @@ export function RoomsPage() {
           className="rooms-page-hero__image"
           src={roomsBannerImage}
           alt=""
+          width={600}
+          height={448}
           loading="eager"
           decoding="async"
           fetchPriority="high"
