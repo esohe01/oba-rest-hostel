@@ -294,11 +294,46 @@ h2 { font-size: clamp(2.7rem, 5.1vw, 5.2rem); letter-spacing: -.035em; line-heig
 .contact-card__label { color: var(--color-olive); }
 .contact-card__item p, .contact-card__phone { color: var(--color-deep-olive); }
 .contact-map { margin-top: clamp(2.5rem, 6vw, 4rem); }
-.contact-map__caption { margin: 0 0 1rem; color: var(--color-ivory); font-size: .95rem; line-height: 1.6; }
-.contact-map__frame { display: block; width: 100%; height: 320px; border: 0; border-radius: 18px; }
-.contact-map__link { display: inline-flex; width: fit-content; margin-top: 1rem; border-color: var(--color-ivory); color: var(--color-ivory); }
+.contact-map__illustration { overflow: hidden; border-radius: 24px; background: var(--color-stone); }
+.contact-map__art { display: block; width: 100%; height: auto; aspect-ratio: 1200 / 440; }
+.contact-map__chip { opacity: 1; }
+.contact-map__chip text { fill: var(--color-deep-olive); font: 500 17px 'Montserrat', sans-serif; letter-spacing: .02em; }
+.contact-map__route { stroke-dashoffset: 0; }
+.contact-map__pin-drop, .contact-map__pin-float { transform-box: fill-box; transform-origin: center; }
+.contact-map__details { display: grid; grid-template-columns: 1fr 1fr auto; align-items: center; gap: 1.25rem 2rem; padding: clamp(1.5rem, 4vw, 2.5rem) 0; color: var(--color-ivory); }
+.contact-map__detail { display: grid; gap: .5rem; }
+.contact-map__detail address { color: var(--color-ivory); font-style: normal; line-height: 1.65; }
+.contact-map__detail > a { width: fit-content; min-height: 44px; display: inline-flex; align-items: center; color: var(--color-ivory); text-underline-offset: .25em; }
+.contact-map__link { display: inline-flex; width: fit-content; min-height: 48px; margin: 0; border-color: var(--color-ivory); color: var(--color-ivory); }
 .contact-map__link:hover { border-color: var(--color-ivory); background: var(--color-ivory); color: var(--color-deep-olive); }
+.contact-map__toggle { border-top: 1px solid rgb(243 240 231 / 28%); padding-top: 1rem; color: var(--color-ivory); }
+.contact-map__toggle summary { width: fit-content; min-height: 44px; display: flex; align-items: center; cursor: pointer; font-size: .9rem; }
+.contact-map__toggle summary:focus-visible { outline: 2px solid var(--color-ivory); outline-offset: 4px; }
+.contact-map__frame { display: block; width: 100%; height: 320px; margin-top: .75rem; border: 0; border-radius: 18px; }
+.contact-map__illustration.is-visible .contact-map__route { animation: contact-route-flow 20s linear infinite; }
+.contact-map__illustration.is-visible .contact-map__pin-drop { animation: contact-pin-drop 650ms cubic-bezier(.2,.8,.25,1.12) both; }
+.contact-map__illustration.is-visible .contact-map__pin-float { animation: contact-pin-float 4s ease-in-out 650ms infinite; }
+.contact-map__illustration.is-visible .contact-map__chip { animation: contact-chip-in 450ms ease-out 900ms both; }
+@keyframes contact-route-flow { to { stroke-dashoffset: -190; } }
+@keyframes contact-pin-drop { from { opacity: 0; transform: translateY(-18px) scale(.92); } to { opacity: 1; transform: translateY(0) scale(1); } }
+@keyframes contact-pin-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
+@keyframes contact-chip-in { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: translateY(0); } }
 .contact-followup { background: var(--color-stone); }
+
+@media (max-width: 640px) {
+  .contact-map__illustration { border-radius: 18px; }
+  .contact-map__art { height: 240px; aspect-ratio: auto; }
+  .contact-map__chip text { font-size: 17px; }
+  .contact-map__details { grid-template-columns: minmax(0, 1fr); gap: 1.25rem; }
+  .contact-map__frame { height: 320px; border-radius: 14px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .contact-map__illustration.is-visible .contact-map__route,
+  .contact-map__illustration.is-visible .contact-map__pin-drop,
+  .contact-map__illustration.is-visible .contact-map__pin-float,
+  .contact-map__illustration.is-visible .contact-map__chip { animation: none !important; opacity: 1; transform: none; }
+}
 
 /* Footer becomes a grounded final band rather than a default dark block. */
 .site-footer { background: var(--color-deep-olive); color: var(--color-ivory); }
