@@ -13,6 +13,7 @@ export type RoomCategory = {
   slug: string
   name: string
   teaser: string
+  cardTagline: string
   description: string
   bedSize: string
   priceRange: string
@@ -30,6 +31,7 @@ export const roomCategories: RoomCategory[] = [
     slug: 'junior-suite',
     name: 'Junior Suite',
     teaser: 'A welcoming setting for a restful stay.',
+    cardTagline: 'A warm welcome for your time in Benin City.',
     description: 'Settle into a welcoming room for a comfortable stay in Benin City.',
     bedSize: 'King bed',
     priceRange: '₦30,000 – ₦50,000 per night',
@@ -43,6 +45,7 @@ export const roomCategories: RoomCategory[] = [
     slug: 'executive-suite',
     name: 'Executive Suite',
     teaser: 'An inviting setting for a comfortable stay.',
+    cardTagline: 'A considered setting for a calm stay.',
     description: 'Enjoy a comfortable setting in the Executive Suite at Oba’s Rest Hotel.',
     bedSize: 'King bed',
     priceRange: '₦85,000 – ₦110,000 per night',
@@ -56,6 +59,7 @@ export const roomCategories: RoomCategory[] = [
     slug: 'presidential-suite',
     name: 'Presidential Suite',
     teaser: 'A refined setting for an unhurried stay.',
+    cardTagline: 'A distinguished setting for your visit.',
     description: 'The Presidential Suite offers a refined setting for your time in Benin City.',
     bedSize: 'King bed',
     priceRange: '₦180,000 – ₦230,000 per night',
@@ -69,6 +73,7 @@ export const roomCategories: RoomCategory[] = [
     slug: 'penthouse',
     name: 'Penthouse',
     teaser: 'A quiet setting with a warm, contemporary feel.',
+    cardTagline: 'A contemporary note for your stay.',
     description: 'The Penthouse offers a calm place to settle in during your stay.',
     bedSize: 'King bed',
     priceRange: '₦130,000 – ₦170,000 per night',

@@ -1,8 +1,9 @@
-import { useState } from 'react'
+import { useState, ViewTransition } from 'react'
 import { Link, useParams } from 'react-router'
 import { ContentContainer } from '../components/ContentContainer'
 import { PageIntro } from '../components/PageIntro'
 import { roomCategories, getRoomBookingUrl } from '../data/rooms'
+import roomsBannerImage from '../assets/images/rooms-suite-banner.png'
 
 export function RoomsPage() {
   const { category: categorySlug } = useParams()
@@ -18,22 +19,33 @@ export function RoomsPage() {
 
   return (
     <>
-      <PageIntro eyebrow="Stay" title="Rooms & Suites" description="Explore four room categories at Oba’s Rest Hotel and choose the one that suits your plans." />
+      <section className="rooms-page-hero" aria-labelledby="rooms-page-title">
+        <img
+          className="rooms-page-hero__image"
+          src={roomsBannerImage}
+          alt=""
+          loading="eager"
+          decoding="async"
+          fetchPriority="high"
+        />
+        <div className="rooms-page-hero__shade" aria-hidden="true" />
+        <div className="rooms-page-hero__copy">
+          <h1 id="rooms-page-title">Rooms &amp; Suites</h1>
+          <p>Explore four room categories at Oba’s Rest Hotel.</p>
+        </div>
+      </section>
       <section className="room-category-section section-space" aria-labelledby="room-category-title">
         <ContentContainer>
-          <div className="room-category-section__intro">
-            <p className="eyebrow">Room categories</p>
-            <h2 id="room-category-title">Find your place to settle in.</h2>
-            <p>Choose from four room categories, with rates shown per night. Reception confirms availability and every booking.</p>
-          </div>
+          <h2 id="room-category-title" className="visually-hidden">Choose a room category</h2>
           <div className="room-category-grid">
-            {roomCategories.map((room, index) => (
-              <Link className="room-category-card" to={`/rooms/${room.slug}`} key={room.slug}>
-                <img src={room.gallery[0].src} alt={room.gallery[0].alt} loading="lazy" decoding="async" />
-                <span className="room-category-card__number">0{index + 1}</span>
+            {roomCategories.map((room) => (
+              <Link className={`room-category-card room-category-card--${room.slug}`} to={`/rooms/${room.slug}`} key={room.slug}>
+                <ViewTransition name={`room-image-${room.slug}`}>
+                  <img src={room.gallery[0].src} alt={room.gallery[0].alt} loading="lazy" decoding="async" />
+                </ViewTransition>
                 <span className="room-category-card__copy">
                   <span className="room-category-card__name">{room.name}</span>
-                  <span className="room-category-card__teaser">{room.teaser}</span>
+                  <span className="room-category-card__teaser">{room.cardTagline}</span>
                 </span>
                 <span className="room-category-card__arrow" aria-hidden="true">↗</span>
               </Link>
@@ -58,7 +70,9 @@ function RoomCategoryDetail({ category }: { category: (typeof roomCategories)[nu
           <div className="room-detail__layout">
             <div className="room-gallery">
               <figure className="room-gallery__main">
-                <img src={activeImage.src} alt={activeImage.alt} loading="lazy" decoding="async" />
+                <ViewTransition name={`room-image-${category.slug}`}>
+                  <img src={activeImage.src} alt={activeImage.alt} loading="lazy" decoding="async" />
+                </ViewTransition>
                 <figcaption>{activeImage.label}</figcaption>
               </figure>
               <div className="room-gallery__thumbs" role="group" aria-label={`${category.name} image gallery`}>
